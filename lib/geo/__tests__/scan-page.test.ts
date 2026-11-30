@@ -10,7 +10,7 @@ import { EVIDENCE } from "../knowledge";
 import { analyzeRobots } from "../facts/robots";
 import { handleMcpMessage, SCAN_PAGE_TOOL, CHECK_PAGES_TOOL, type JsonRpcResponse, type McpDeps } from "../mcp";
 import { buildPreview, buildReportHtml } from "../report/service";
-import { createScanRateLimit, dailyScanCapReached, scanMaxPerHour, scanPage, DEFAULT_SCAN_MAX_PER_HOUR, type ScanPageDeps } from "../scan-page";
+import { createScanRateLimit, dailyScanCapReached, scanMaxPerHour, scanPage, scanPageArgsSchema, DEFAULT_SCAN_MAX_PER_HOUR, type ScanPageDeps } from "../scan-page";
 import type { ScrapeResult } from "../scrape";
 import type { GeoAnalysisInput } from "../types";
 

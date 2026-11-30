@@ -29,6 +29,7 @@ export const scanPageArgsSchema = z.object({
   questions: z.string().trim().max(SCAN_TEXT_MAX).optional(),
   offer: z.string().trim().max(SCAN_TEXT_MAX).optional(),
   audience: z.string().trim().max(SCAN_TEXT_MAX).optional(),
+  competitors: z.string().trim().max(SCAN_TEXT_MAX).optional(),
 });
 
 export type ScanPageArgs = z.infer<typeof scanPageArgsSchema>;
@@ -79,7 +80,7 @@ export async function scanPage(args: ScanPageArgs, deps: ScanPageDeps): Promise<
     offer_description: args.offer ?? "",
     target_audience: args.audience ?? "",
     desired_queries: args.questions ?? "",
-    competitors: null,
+    competitors: args.competitors ?? null,
   };
   const page = await deps.fetchPage(lead.homepage_url, { guard: deps.guard });
   const { result: analysis, degraded } = await deps.analyze(analysisInputFor(lead, page));

@@ -160,6 +160,7 @@ export const SCAN_TOOLS = [
         },
         offer: { type: "string", description: "What the company offers, in a sentence or two.", maxLength: 2000 },
         audience: { type: "string", description: "Who the page is for.", maxLength: 2000 },
+        competitors: { type: "string", description: "Competitors the buyer often meets, optional.", maxLength: 2000 },
       },
       required: ["url"],
     },

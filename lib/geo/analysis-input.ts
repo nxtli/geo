@@ -1,5 +1,5 @@
 import type { ScrapeResult } from "./scrape";
-import type { GeoAnalysisInput } from "./types";
+import type { GeoAnalysisInput, ReportLanguage } from "./types";
 
 /** The lead fields the analysis reads. */
 export type AnalysisLead = Pick<
@@ -10,9 +10,9 @@ export type AnalysisLead = Pick<
 /**
  * The analysis input for one lead and its fetched page, as the site scan
  * (POST /api/geo/scan) and the `geo_scan_page` tool both build it, so the two
- * cannot drift apart.
+ * cannot drift apart. `language` picks the report language; Dutch by default.
  */
-export function analysisInputFor(lead: AnalysisLead, page: ScrapeResult): GeoAnalysisInput {
+export function analysisInputFor(lead: AnalysisLead, page: ScrapeResult, language: ReportLanguage = "nl"): GeoAnalysisInput {
   return {
     homepage_url: lead.homepage_url,
     company_name: lead.company_name,
@@ -26,5 +26,7 @@ export function analysisInputFor(lead: AnalysisLead, page: ScrapeResult): GeoAna
     llms_txt_present: page.llmsTxtPresent,
     facts: page.facts,
     robots: page.robots,
+    // Dutch stays implicit, so the site's own input is unchanged.
+    ...(language === "nl" ? {} : { language }),
   };
 }

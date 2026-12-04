@@ -8,6 +8,7 @@ import {
   type CheckId,
 } from "./checks";
 import { logError } from "./logger";
+import { REPORT_LANGUAGES } from "./types";
 import {
   checkMachineAuth,
   MAX_URL_LENGTH,
@@ -161,6 +162,11 @@ export const SCAN_TOOLS = [
         offer: { type: "string", description: "What the company offers, in a sentence or two.", maxLength: 2000 },
         audience: { type: "string", description: "Who the page is for.", maxLength: 2000 },
         competitors: { type: "string", description: "Competitors the buyer often meets, optional.", maxLength: 2000 },
+        language: {
+          type: "string",
+          enum: [...REPORT_LANGUAGES],
+          description: "The report's language: nl (Dutch, the default) or en (English). Proposed page text stays in the page's own language.",
+        },
       },
       required: ["url"],
     },

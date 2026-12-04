@@ -5,7 +5,7 @@ import type { Brand } from "./brand";
 import type { PdfResult } from "./report/pdf";
 import { buildPreview, buildReportHtml } from "./report/service";
 import type { FetchPageOptions, ScrapeResult, UrlGuard } from "./scrape";
-import type { GeoAnalysisInput, GeoAnalysisResult, GeoScanResponse } from "./types";
+import { REPORT_LANGUAGES, type GeoAnalysisInput, type GeoAnalysisResult, type GeoScanResponse } from "./types";
 import { MAX_URL_LENGTH } from "./page-check";
 
 /**
@@ -30,6 +30,8 @@ export const scanPageArgsSchema = z.object({
   offer: z.string().trim().max(SCAN_TEXT_MAX).optional(),
   audience: z.string().trim().max(SCAN_TEXT_MAX).optional(),
   competitors: z.string().trim().max(SCAN_TEXT_MAX).optional(),
+  /** The report language; Dutch when left out. */
+  language: z.enum(REPORT_LANGUAGES).optional(),
 });
 
 export type ScanPageArgs = z.infer<typeof scanPageArgsSchema>;
@@ -83,7 +85,7 @@ export async function scanPage(args: ScanPageArgs, deps: ScanPageDeps): Promise<
     competitors: args.competitors ?? null,
   };
   const page = await deps.fetchPage(lead.homepage_url, { guard: deps.guard });
-  const { result: analysis, degraded } = await deps.analyze(analysisInputFor(lead, page));
+  const { result: analysis, degraded } = await deps.analyze(analysisInputFor(lead, page, args.language));
   const reportHtml = buildReportHtml({ lead, analysis, brand: deps.brand, now: deps.now() });
   const { pdfUrl } = await deps.makePdf({ html: reportHtml, scanRequestId: null });
   return {

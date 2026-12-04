@@ -6,7 +6,7 @@ import {
   type GeoAnalysisOutcome,
   type GeoAnalysisProvider,
 } from "../provider";
-import { GEO_SYSTEM_PROMPT, buildAnalysisPrompt } from "../prompt";
+import { buildAnalysisPrompt, geoSystemPrompt } from "../prompt";
 import { ANALYSIS_REQUEST_TIMEOUT_MS } from "./claude";
 import { logError, logInfo } from "../../logger";
 
@@ -70,7 +70,7 @@ export class GeoSkillAnalysisProvider implements GeoAnalysisProvider {
       },
       tools: [{ type: "code_execution_20260521", name: "code_execution" }],
       betas: SKILL_BETAS,
-      system: GEO_SYSTEM_PROMPT,
+      system: geoSystemPrompt(input.language),
       messages: [
         {
           role: "user",

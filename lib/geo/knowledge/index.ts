@@ -1,5 +1,7 @@
 import evidenceJson from "./evidence.json";
 import scorecardJson from "./scorecard.json";
+import scorecardEnJson from "./scorecard.en.json";
+import type { ReportLanguage } from "../types";
 
 /**
  * Kennisbank van de GEO-scan. Twee databestanden, één bron voor de app, de
@@ -118,4 +120,50 @@ export function stepOfCriterion(id: string): 1 | 2 {
 /** In welke stap valt een onderdeel van de score? Null bij een onderdeel uit een oudere scorecard. */
 export function stepOfDimension(key: string): 1 | 2 | null {
   return SCORECARD.dimensions.find((x) => x.key === key)?.step ?? null;
+}
+
+/**
+ * The English wording of the scorecard: step titles, owners, dimension labels,
+ * gate and hygiene names, and each criterion's name, fix and "done when".
+ * scorecard.json stays the source of points, evidence and owners; this file
+ * only translates what a reader sees. The tests check that every id has text.
+ */
+const SCORECARD_EN = scorecardEnJson as {
+  steps: Record<string, { title: string; short: string }>;
+  owners: Record<OwnerRole, string>;
+  dimensions: Record<string, string>;
+  gates: Record<string, { name: string; done_when: string }>;
+  hygiene: Record<string, string>;
+  criteria: Record<string, { name: string; fix: string; done_when: string }>;
+};
+export { SCORECARD_EN };
+
+/** Who picks up an action, in the report language. */
+export function ownerLabel(role: OwnerRole, language: ReportLanguage = "nl"): string {
+  return language === "en" ? SCORECARD_EN.owners[role] : OWNER_LABEL[role];
+}
+
+/** A dimension's label in the report language. */
+export function dimensionLabel(d: Pick<Dimension, "key" | "label">, language: ReportLanguage = "nl"): string {
+  return language === "en" ? (SCORECARD_EN.dimensions[d.key] ?? d.label) : d.label;
+}
+
+/** A criterion's reader-facing text (name, fix, "done when") in the report language. */
+export function criterionText(
+  c: Pick<Criterion, "id" | "name" | "fix" | "done_when">,
+  language: ReportLanguage = "nl",
+): { name: string; fix: string; done_when: string } {
+  const en = language === "en" ? SCORECARD_EN.criteria[c.id] : undefined;
+  return en ?? { name: c.name, fix: c.fix, done_when: c.done_when };
+}
+
+/** A gate's "done when" in the report language. */
+export function gateDoneWhen(g: Pick<Gate, "id" | "done_when">, language: ReportLanguage = "nl"): string {
+  return language === "en" ? (SCORECARD_EN.gates[g.id]?.done_when ?? g.done_when) : g.done_when;
+}
+
+/** The scorecard steps (title and short name) in the report language. */
+export function scoreSteps(language: ReportLanguage = "nl"): ScoreStep[] {
+  if (language !== "en") return SCORECARD.steps;
+  return SCORECARD.steps.map((s) => ({ ...s, ...(SCORECARD_EN.steps[String(s.step)] ?? {}) }));
 }

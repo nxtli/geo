@@ -31,6 +31,10 @@ export interface GeoLead {
 }
 
 /** Everything Charlie collected, before persistence. */
+/** The languages a report can be written in. Dutch is the default. */
+export const REPORT_LANGUAGES = ["nl", "en"] as const;
+export type ReportLanguage = (typeof REPORT_LANGUAGES)[number];
+
 export interface GeoLeadInput {
   name: string;
   email: string;
@@ -191,6 +195,8 @@ export interface GeoAnalysisInput {
   robots?: import("./facts/robots").RobotsReport | null;
   /** Kennis over de koper uit het Marketingbrein. Zonder: afgeleid uit de chatvelden. */
   buyer?: BuyerContext | null;
+  /** The language the report is written in. Absent means Dutch, the site's own report. */
+  language?: ReportLanguage;
 }
 
 export interface GeoPageMetadata {
@@ -216,6 +222,8 @@ export interface GeoPageMetadata {
 export interface GeoAnalysisResult {
   /** Versie van de rubric waarmee dit resultaat is gemaakt ("1" = oude scan). */
   rubric_version: string;
+  /** The report language. Absent means Dutch; set only for another language. */
+  language?: ReportLanguage;
   visibility_score: number; // 0-100, sum of category_scores (capped when blocked)
   category_scores: CategoryScore[];
   /** Oordeel per criterium (rubric 2). Leeg bij oude resultaten. */

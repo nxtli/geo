@@ -133,6 +133,13 @@ export async function runGeoAnalysis(
  *  - elk verloren punt krijgt een advies met eigenaar en "klaar als"
  */
 export function finalizeAnalysis(result: GeoAnalysisResult, input: GeoAnalysisInput): GeoAnalysisResult {
+  const en = input.language === "en";
+  // Dutch text for the site's report, English when the caller asked for it.
+  const L = (nl: string, english: string) => (en ? english : nl);
+  if (en) {
+    result.language = "en";
+    result.criteria = result.criteria.map((c) => (c.finding === "Niet beoordeeld." ? { ...c, finding: "Not assessed." } : c));
+  }
   const layer = buildFactLayer(input);
   result.technical_checks = layer.technical_checks;
   result.hygiene = layer.hygiene;
@@ -141,10 +148,11 @@ export function finalizeAnalysis(result: GeoAnalysisResult, input: GeoAnalysisIn
 
   const fetched = Boolean(input.facts);
   result.unscored_reason = !fetched
-    ? "De pagina kon niet worden opgehaald. Zonder de inhoud is er geen score."
+    ? L("De pagina kon niet worden opgehaald. Zonder de inhoud is er geen score.", "The page could not be fetched. Without its content there is no score.")
     : result.criteria.length || result.category_scores.length
       ? null
-      : result.unscored_reason || "De inhoudelijke beoordeling is niet gelukt. Er is daarom geen score.";
+      : (en ? null : result.unscored_reason) ||
+        L("De inhoudelijke beoordeling is niet gelukt. Er is daarom geen score.", "The content assessment did not succeed, so there is no score.");
   const subject = subjectName(input);
   result.subject_name = subject;
 
@@ -158,7 +166,7 @@ export function finalizeAnalysis(result: GeoAnalysisResult, input: GeoAnalysisIn
   rescore(result);
 
   if (result.criteria.length) {
-    result.actions = buildActions(result.criteria, result.actions, layer.gateActions);
+    result.actions = buildActions(result.criteria, result.actions, layer.gateActions, input.language);
     Object.assign(result, deriveLegacyLists(result.actions));
   } else {
     result.actions = layer.gateActions;
@@ -166,20 +174,42 @@ export function finalizeAnalysis(result: GeoAnalysisResult, input: GeoAnalysisIn
 
   const nameNote =
     subject !== input.company_name
-      ? [`Je vulde "${input.company_name}" in als bedrijfsnaam. De pagina hoort bij "${subject}". De beoordeling en de steekproef gaan over "${subject}".`]
+      ? [
+          L(
+            `Je vulde "${input.company_name}" in als bedrijfsnaam. De pagina hoort bij "${subject}". De beoordeling en de steekproef gaan over "${subject}".`,
+            `You entered "${input.company_name}" as the company name. The page belongs to "${subject}". The assessment and the sample are about "${subject}".`,
+          ),
+        ]
       : [];
   result.scope_notes = [
     ...nameNote,
-    "De score is een indicatie en een richtlijn, geen garantie. Deze scan beoordeelt of één pagina geschikt is als bron voor AI-zoekmachines. Hij meet niet hoe vaak een AI-tool het merk noemt of aanbeveelt.",
-    "Gevonden worden komt vóór gekozen worden. Of een AI-tool je pagina vindt, hangt ook af van je positie in gewone zoekresultaten en je bekendheid. De adviezen in dit rapport helpen vooral bij de stap daarna: als bron gekozen worden.",
-    "Aanbevolen worden hangt ook af van wat anderen over je schrijven. AI-tools gebruiken ook bronnen van derden, zoals vakmedia, reviews en vergelijkingssites, en noemen bekende merken vaker. Die vermeldingen ziet een scan van één pagina niet. Werk daar apart aan.",
+    L(
+      "De score is een indicatie en een richtlijn, geen garantie. Deze scan beoordeelt of één pagina geschikt is als bron voor AI-zoekmachines. Hij meet niet hoe vaak een AI-tool het merk noemt of aanbeveelt.",
+      "The score is an indication and a guideline, not a guarantee. This scan assesses whether one page is fit to be a source for AI search engines. It does not measure how often an AI tool names or recommends the brand.",
+    ),
+    L(
+      "Gevonden worden komt vóór gekozen worden. Of een AI-tool je pagina vindt, hangt ook af van je positie in gewone zoekresultaten en je bekendheid. De adviezen in dit rapport helpen vooral bij de stap daarna: als bron gekozen worden.",
+      "Being found comes before being chosen. Whether an AI tool finds your page also depends on your position in regular search results and how well known you are. The advice in this report mainly helps with the step after that: being chosen as a source.",
+    ),
+    L(
+      "Aanbevolen worden hangt ook af van wat anderen over je schrijven. AI-tools gebruiken ook bronnen van derden, zoals vakmedia, reviews en vergelijkingssites, en noemen bekende merken vaker. Die vermeldingen ziet een scan van één pagina niet. Werk daar apart aan.",
+      "Being recommended also depends on what others write about you. AI tools also use third-party sources, such as trade media, reviews and comparison sites, and name well-known brands more often. A scan of one page does not see those mentions. Work on them separately.",
+    ),
     (input.buyer?.origin ?? "bezoeker") === "marketingbrein"
-      ? "De klantvragen komen uit goedgekeurde kennis in het Marketingbrein."
-      : "De klantvragen zijn door de aanvrager ingevuld en niet getoetst bij kopers.",
-    "Google toont niet altijd een AI-antwoord. Bij gevoelige onderwerpen, zoals geld en gezondheid, en bij nieuws met weinig berichtgeving blijft het soms weg. Google verdeelt de links bovendien over verschillende sites. Eén pagina krijgt dus niet alle links.",
-    "Meet zelf het resultaat. Het rapport over generatieve AI in Google Search Console laat zien hoe mensen je pagina's vinden via de AI-functies van Google. Controleer daar ook of je site is opgenomen in die AI-functies. Dat ziet deze scan niet.",
-    "Ook niet gemeten: laadsnelheid en blokkades door firewall of CDN.",
-    `Kennisbank ${EVIDENCE.version}, herzien op ${EVIDENCE.reviewed}.${evidenceIsStale() ? " Let op: de kennisbank is toe aan herziening." : ""}`,
+      ? L("De klantvragen komen uit goedgekeurde kennis in het Marketingbrein.", "The customer questions come from approved knowledge in the marketing brain.")
+      : L("De klantvragen zijn door de aanvrager ingevuld en niet getoetst bij kopers.", "The customer questions were entered by the requester and have not been tested with buyers."),
+    L(
+      "Google toont niet altijd een AI-antwoord. Bij gevoelige onderwerpen, zoals geld en gezondheid, en bij nieuws met weinig berichtgeving blijft het soms weg. Google verdeelt de links bovendien over verschillende sites. Eén pagina krijgt dus niet alle links.",
+      "Google does not always show an AI answer. On sensitive topics, such as money and health, and on news with little coverage, it is sometimes left out. Google also spreads the links over several sites, so one page does not get all the links.",
+    ),
+    L(
+      "Meet zelf het resultaat. Het rapport over generatieve AI in Google Search Console laat zien hoe mensen je pagina's vinden via de AI-functies van Google. Controleer daar ook of je site is opgenomen in die AI-functies. Dat ziet deze scan niet.",
+      "Measure the result yourself. The generative AI report in Google Search Console shows how people find your pages through Google's AI features. Also check there whether your site is included in those AI features. This scan cannot see that.",
+    ),
+    L("Ook niet gemeten: laadsnelheid en blokkades door firewall of CDN.", "Also not measured: loading speed and blocking by a firewall or CDN."),
+    en
+      ? `Knowledge base ${EVIDENCE.version}, reviewed on ${EVIDENCE.reviewed}.${evidenceIsStale() ? " Note: the knowledge base is due for review." : ""}`
+      : `Kennisbank ${EVIDENCE.version}, herzien op ${EVIDENCE.reviewed}.${evidenceIsStale() ? " Let op: de kennisbank is toe aan herziening." : ""}`,
   ];
   return result;
 }

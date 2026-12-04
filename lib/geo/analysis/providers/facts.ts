@@ -11,7 +11,11 @@ import { CURRENT_RUBRIC_VERSION } from "../rubric";
 export const NO_JUDGEMENT_REASON =
   "De inhoudelijke beoordeling is niet gelukt. Er is daarom geen score. De technische checks hieronder zijn wel gemeten.";
 
-export function factsOnlyResult(_input: GeoAnalysisInput): GeoAnalysisResult {
+export const NO_JUDGEMENT_REASON_EN =
+  "The content assessment did not succeed, so there is no score. The technical checks below were measured.";
+
+export function factsOnlyResult(input: GeoAnalysisInput): GeoAnalysisResult {
+  const en = input.language === "en";
   return {
     rubric_version: CURRENT_RUBRIC_VERSION,
     visibility_score: 0,
@@ -19,12 +23,13 @@ export function factsOnlyResult(_input: GeoAnalysisInput): GeoAnalysisResult {
     criteria: [],
     actions: [],
     blocked: false,
-    unscored_reason: NO_JUDGEMENT_REASON,
+    unscored_reason: en ? NO_JUDGEMENT_REASON_EN : NO_JUDGEMENT_REASON,
     technical_checks: [],
     hygiene: [],
     scope_notes: [],
-    short_summary:
-      "De inhoudelijke beoordeling van je pagina is deze keer niet gelukt. Hieronder zie je de technische checks, die zijn wel gemeten. We kijken handmatig mee en sturen je het volledige rapport na.",
+    short_summary: en
+      ? "The content assessment of your page did not succeed this time. Below are the technical checks, which were measured. We will look at it by hand and send you the full report afterwards."
+      : "De inhoudelijke beoordeling van je pagina is deze keer niet gelukt. Hieronder zie je de technische checks, die zijn wel gemeten. We kijken handmatig mee en sturen je het volledige rapport na.",
     what_ai_understands: "",
     likely_ai_positioning: "",
     ai_answer_comparison: { current: { answer: "", tags: [] }, improved: { answer: "", tags: [] } },

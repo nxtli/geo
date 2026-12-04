@@ -26,6 +26,8 @@ export interface Brand {
   why: { eyebrow: string; title: string; body: string; points: string[]; tiles: Array<{ k: string; v: string }> };
   footer: { copyright: string; poweredBy: string | null };
   report: { colors: { brand: string; accent: string; ink: string; muted: string; soft: string }; ctaTitle: string; ctaBody: string; ctaButton: string; foot: string };
+  /** The report's call-to-action and footer for an English report. */
+  reportEn?: { ctaTitle: string; ctaBody: string; ctaButton: string; foot: string };
   email: { subject: string; signoff: string; ctaLine: string; color: string };
   meta: { title: string; description: string };
 }
@@ -79,6 +81,12 @@ export const BRANDS: Record<BrandId, Brand> = {
       ctaBody: "Plan een korte GEO-strategiesessie. We bouwen websites en systemen die niet alleen mooi zijn, maar ook begrijpelijk voor mensen én AI.",
       ctaButton: "Plan een sessie →",
       foot: "Dit rapport is automatisch gegenereerd door Charlie, de AI-analist van NXTLI, op basis van je homepage en aangeleverde gegevens. © NXTLI.",
+    },
+    reportEn: {
+      ctaTitle: "Want NXTLI to work this out for you?",
+      ctaBody: "Book a short GEO strategy session. We build websites and systems that are not only good-looking, but also understandable for people and AI.",
+      ctaButton: "Book a session →",
+      foot: "This report was generated automatically by Charlie, the AI analyst of NXTLI, based on your homepage and the details you supplied. © NXTLI.",
     },
     email: {
       subject: "Je NXTLI GEO Scan is klaar",
@@ -138,6 +146,12 @@ export const BRANDS: Record<BrandId, Brand> = {
       ctaBody: "Plan een demo van het Marketing AI Team. Je ziet hoe het Marketingbrein, Charlie en de andere AI-collega's voor jouw organisatie samenwerken.",
       ctaButton: "Plan een demo →",
       foot: "Dit rapport is gemaakt door Charlie, CRO-specialist in het Marketing AI Team, op basis van je pagina en aangeleverde gegevens. © NXTLI B.V.",
+    },
+    reportEn: {
+      ctaTitle: "Want to tackle this structurally?",
+      ctaBody: "Book a demo of the Marketing AI Team. You will see how the Marketing Brain, Charlie and the other AI colleagues work together for your organisation.",
+      ctaButton: "Book a demo →",
+      foot: "This report was made by Charlie, CRO specialist in the Marketing AI Team, based on your page and the details you supplied. © NXTLI B.V.",
     },
     email: {
       subject: "Je GEO-scan van het Marketing AI Team is klaar",

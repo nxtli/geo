@@ -1,4 +1,4 @@
-import type { BuyerContext, GeoAnalysisInput } from "../types";
+import type { BuyerContext, GeoAnalysisInput, ReportLanguage } from "../types";
 import { EVIDENCE, getEvidence, SCORECARD } from "../knowledge";
 import { CHARLIE_VOICE, VOICE_REPORT } from "../voice";
 
@@ -85,6 +85,27 @@ ${VOICE_REPORT}
 
 Geef uitsluitend het gevraagde JSON terug.`;
 
+const ENGLISH_OUTPUT = `
+
+--- Report language: English ---
+This report is read in English. Overrides for everything above:
+- Write every reader-facing field in plain English: short_summary, what_ai_understands, likely_ai_positioning, strengths, weaknesses, missing_signals, content_gaps, recommended_pages, quick_wins, suggested_homepage_copy_improvements, recommended_faq_questions, thirty_day_action_plan, ai_answer_comparison, and per criterion "finding"; per action "title", "why" and "where".
+- "quote" and "before" stay verbatim from the page, in the page's own language.
+- "after" is a proposal to paste onto the page, so write it in the page's own language, in plain language (B1). Write what is missing as [fill in: ...].
+- JSON keys, criterion ids, verdicts (voldoet, deels, niet, nvt) and effort values (laag, midden, hoog) stay exactly as specified.`;
+
+/**
+ * The system prompt for a report language. Dutch returns GEO_SYSTEM_PROMPT unchanged;
+ * English drops the fixed Dutch for proposals and adds the English output rules.
+ */
+export function geoSystemPrompt(language: ReportLanguage = "nl"): string {
+  if (language !== "en") return GEO_SYSTEM_PROMPT;
+  return (
+    GEO_SYSTEM_PROMPT.replace("Jouw voorstel in B1-Nederlands, klaar om te plakken.", "Jouw voorstel in eenvoudige taal (B1) in de taal van de pagina, klaar om te plakken.") +
+    ENGLISH_OUTPUT
+  );
+}
+
 /** Koperskennis uit de chatvelden, als er geen Marketingbrein is. */
 export function buyerFromLead(input: GeoAnalysisInput): BuyerContext {
   const questions = (input.desired_queries || "")
@@ -163,5 +184,8 @@ export function buildAnalysisPrompt(input: GeoAnalysisInput): string {
   }
 
   lines.push("", "Beoordeel deze ene pagina per criterium en geef de adviezen. Scope: alleen deze pagina, niet de hele site.");
+  if (input.language === "en") {
+    lines.push("Write the report in English, following the report language rules in the instructions.");
+  }
   return lines.join("\n");
 }

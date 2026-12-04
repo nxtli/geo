@@ -1,8 +1,8 @@
 import { z } from "zod";
-import type { GeoAnalysisInput, GeoAnalysisResult, GeoUsage } from "../types";
+import { REPORT_LANGUAGES, type GeoAnalysisInput, type GeoAnalysisResult, type GeoUsage } from "../types";
 import { CURRENT_RUBRIC_VERSION, CRITERIA_RUBRIC_VERSIONS, GEO_MAX_SCORE, LEGACY_RUBRIC_VERSION, rubricFor, type RubricCategory } from "./rubric";
 import { normalizeCriteria, scoreFromCriteria } from "./scorecard";
-import { SCORECARD } from "../knowledge";
+import { dimensionLabel, SCORECARD } from "../knowledge";
 
 type CategoryScore = GeoAnalysisResult["category_scores"][number];
 
@@ -155,6 +155,7 @@ const actionSchema = z.object({
 
 export const geoAnalysisResultSchema = z.object({
   rubric_version: z.string().optional(),
+  language: z.enum(REPORT_LANGUAGES).optional().catch(undefined),
   criteria: z.array(criterionSchema).default([]),
   actions: z.array(actionSchema).default([]),
   blocked: z.boolean().catch(false).default(false),
@@ -214,11 +215,14 @@ export function parseAnalysisResult(value: unknown): GeoAnalysisResult {
 export function rescore(parsed: GeoAnalysisResult): GeoAnalysisResult {
   if (CRITERIA_RUBRIC_VERSIONS.includes(parsed.rubric_version) && parsed.criteria.length) {
     parsed.rubric_version = CURRENT_RUBRIC_VERSION;
-    parsed.criteria = normalizeCriteria(parsed.criteria);
-    parsed.category_scores = scoreFromCriteria(parsed.criteria).category_scores;
+    parsed.criteria = normalizeCriteria(parsed.criteria, parsed.language);
+    parsed.category_scores = scoreFromCriteria(parsed.criteria, parsed.language).category_scores;
   }
   if (parsed.category_scores.length > 0) {
     parsed.category_scores = reconcileToRubric(parsed.category_scores, rubricFor(parsed.rubric_version));
+    if (parsed.language === "en") {
+      parsed.category_scores = parsed.category_scores.map((c) => ({ ...c, label: dimensionLabel(c, "en") }));
+    }
     const sum = parsed.category_scores.reduce((s, c) => s + c.score, 0);
     parsed.visibility_score = Math.max(0, Math.min(GEO_MAX_SCORE, sum));
   }

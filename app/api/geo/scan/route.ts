@@ -200,7 +200,7 @@ export async function POST(request: Request): Promise<Response> {
 
         // 3. AI analysis — live progress from the streamed tokens (35% → 90%).
         const { result: analysis, degraded, providerId, usage } = await runGeoAnalysis(
-          analysisInputFor(lead, page),
+          analysisInputFor(lead, page, parsed.data.language),
           {
             onProgress: (frac) =>
               progress(35 + frac * 55, frac < 0.55 ? 2 : 3),

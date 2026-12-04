@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { REPORT_LANGUAGES } from "./types";
 
 /**
  * Server-side validation for the GEO scan lead. The chat validates per-field
@@ -52,6 +53,8 @@ export const geoLeadSchema = z.object({
     .min(2, "Noem een paar vragen of thema's.")
     .max(2000),
   competitors: z.string().trim().max(2000).optional().nullable(),
+  /** The report language; Dutch when left out. */
+  language: z.enum(REPORT_LANGUAGES).optional(),
   consent: z.literal(true, {
     errorMap: () => ({ message: "We hebben je toestemming nodig om de scan uit te voeren." }),
   }),

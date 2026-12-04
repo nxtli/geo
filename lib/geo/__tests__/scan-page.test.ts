@@ -10,7 +10,7 @@ import { EVIDENCE } from "../knowledge";
 import { analyzeRobots } from "../facts/robots";
 import { handleMcpMessage, SCAN_PAGE_TOOL, CHECK_PAGES_TOOL, type JsonRpcResponse, type McpDeps } from "../mcp";
 import { buildPreview, buildReportHtml } from "../report/service";
-import { createScanRateLimit, dailyScanCapReached, scanMaxPerHour, scanPage, DEFAULT_SCAN_MAX_PER_HOUR, type ScanPageDeps } from "../scan-page";
+import { createScanRateLimit, dailyScanCapReached, scanMaxPerHour, scanPage, scanPageArgsSchema, DEFAULT_SCAN_MAX_PER_HOUR, type ScanPageDeps } from "../scan-page";
 import type { ScrapeResult } from "../scrape";
 import type { GeoAnalysisInput } from "../types";
 
@@ -75,6 +75,22 @@ async function siteScanReport(page: ScrapeResult) {
   const { result: analysis } = await mockAnalyze(analysisInputFor(lead, page));
   return { analysis, html: buildReportHtml({ lead, analysis, brand: BRAND, now: NOW }) };
 }
+
+describe("scanPage — competitors", () => {
+  it("should hand the competitors to the engine exactly as the site scan does, and null without them", async () => {
+    const analyze = vi.fn(mockAnalyze);
+    const page = fakeScrape(URL_);
+
+    await scanPage({ ...ARGS, competitors: "concurrent.nl, voorbeeld.com" }, deps({ analyze, fetchPage: async () => page }));
+    await scanPage(ARGS, deps({ analyze, fetchPage: async () => page }));
+
+    expect(analyze.mock.calls.map(([input]) => input.competitors)).toEqual(["concurrent.nl, voorbeeld.com", null]);
+  });
+
+  it("should refuse competitors above 2000 characters", () => {
+    expect(scanPageArgsSchema.safeParse({ ...ARGS, competitors: "x".repeat(2001) }).success).toBe(false);
+  });
+});
 
 describe("scanPage — the site scan's own report", () => {
   it("should render the same report HTML as the site scan for the same page and answers", async () => {

@@ -1,0 +1,176 @@
+{
+  "steps": {
+    "1": { "title": "Make sure an AI tool finds your page", "short": "Being found" },
+    "2": { "title": "Make sure your page is chosen and used as a source", "short": "Being chosen as a source" }
+  },
+  "owners": {
+    "schrijver": "Copywriter",
+    "developer": "Web developer",
+    "mens": "Marketer"
+  },
+  "dimensions": {
+    "paginabasis": "Page basics",
+    "actualiteit": "Freshness",
+    "entiteit_vertrouwen": "Sender and trust",
+    "vraagaansluiting": "Fit with the question",
+    "eigen_concrete_informatie": "Own, concrete information",
+    "citeerbare_antwoorden": "Quotable answers",
+    "bewijs_bronnen": "Evidence and sources"
+  },
+  "gates": {
+    "P1": {
+      "name": "AI search bots may fetch the page",
+      "done_when": "robots.txt has no Disallow for this page for OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot and Bingbot."
+    },
+    "P2": {
+      "name": "The page can be indexed and shown in snippets",
+      "done_when": "No noindex, nosnippet or max-snippet:0 in the meta robots tag or the X-Robots-Tag header, and no data-nosnippet around the core text."
+    },
+    "P3": {
+      "name": "The core text is in the HTML",
+      "done_when": "The headings and the core text are in the HTML the server returns, without JavaScript."
+    }
+  },
+  "hygiene": {
+    "H1": "Structured data (JSON-LD)",
+    "H2": "llms.txt",
+    "H3": "Canonical"
+  },
+  "criteria": {
+    "G1": {
+      "name": "One h1 and logical headings",
+      "fix": "Use one h1, with h2 and h3 below it in real heading tags.",
+      "done_when": "Exactly one h1 and no skipped heading levels."
+    },
+    "G2": {
+      "name": "Title and description say what the page offers",
+      "fix": "Name the offer and the audience in the title and the meta description.",
+      "done_when": "Title and description name the offer and who it is for."
+    },
+    "G3": {
+      "name": "Internal links have descriptive anchor text",
+      "fix": "Replace read more and click here with text that describes where the link goes.",
+      "done_when": "No link with only read more, click here or more info."
+    },
+    "G4": {
+      "name": "Page experience: fast, mobile, accessible",
+      "fix": "Compress images, fill in alt texts and measure the Core Web Vitals.",
+      "done_when": "LCP under 2.5 seconds on mobile and an alt text on every content image."
+    },
+    "E1": {
+      "name": "The page shows a last-updated date with the year",
+      "fix": "Show the date of the last content change on the page, with day, month and year. Only change the date when the content changes substantially.",
+      "done_when": "The date is visible on the page and matches the last content change. The date in the code shows the same day."
+    },
+    "E2": {
+      "name": "The information is up to date",
+      "fix": "Update prices, years and schemes. Check the page for factual errors. Only then change the date.",
+      "done_when": "No outdated dates, prices or schemes."
+    },
+    "F1": {
+      "name": "Clear who offers what, and where",
+      "fix": "Name the organisation, the offer and the location or service area in one sentence.",
+      "done_when": "One sentence on the page says who offers what and where."
+    },
+    "F2": {
+      "name": "There is an author or expert with name and role",
+      "fix": "Show who is responsible for the content, with name and role. Link to an author page or an About us page with background on that person or the organisation.",
+      "done_when": "The name and role of a responsible person are on the page, with a link to an author or About us page."
+    },
+    "F3": {
+      "name": "The brand is mentioned outside its own site",
+      "fix": "Supply facts, prices and examples to trade media and comparison sites in your market.",
+      "done_when": "At least three independent sites mention the brand with correct facts."
+    },
+    "A1": {
+      "name": "The page answers the given customer questions",
+      "fix": "Give each unanswered question an answer of two to four sentences. The first sentence answers the question in full.",
+      "done_when": "Every given customer question has an answer on the page that reads on its own."
+    },
+    "A2": {
+      "name": "The terms from the question appear early on the page",
+      "fix": "Put the topic and the offer, in the customer's words, in the h1 and the first paragraph.",
+      "done_when": "The h1 and the first 100 words name the offer and the topic of the main customer question."
+    },
+    "A3": {
+      "name": "The page says who the offer is for",
+      "fix": "Name the audience and the situation in the first paragraph, as concretely as your own knowledge allows.",
+      "done_when": "The first paragraph names the audience and the situation the offer fits."
+    },
+    "A4": {
+      "name": "The page covers the buyer's decision criteria",
+      "fix": "For each decision criterion, say what the offer provides, with a fact or a number.",
+      "done_when": "Every known decision criterion comes back on the page with a concrete answer."
+    },
+    "A5": {
+      "name": "Language and region fit the question",
+      "fix": "Write in the audience's language and name the service area.",
+      "done_when": "Language, currency and service area fit the audience."
+    },
+    "B1": {
+      "name": "The price is stated explicitly on the page",
+      "fix": "Put a price, a from-price or a price example on the page, with what is included. If you don't want to state a price, explain what the price depends on.",
+      "done_when": "The page states an amount or explains in one paragraph what the price depends on."
+    },
+    "B2": {
+      "name": "Specifications and terms are concrete",
+      "fix": "Replace adjectives with numbers: duration, quantities, delivery time, what is included.",
+      "done_when": "Duration, scope and included parts are stated as factual sentences with numbers."
+    },
+    "B3": {
+      "name": "The topic is covered in depth",
+      "fix": "Work out the process, how it works or the approach, step by step.",
+      "done_when": "A reader without prior knowledge understands what happens after the first step."
+    },
+    "B4": {
+      "name": "The page compares with alternatives",
+      "fix": "Add a short, honest comparison with the most obvious alternative.",
+      "done_when": "The page names at least one alternative and the difference."
+    },
+    "U1": {
+      "name": "The page contains its own data or research",
+      "fix": "Add a number or result from your own research, customer data or measurement. Say how it was measured: among whom, when and how many.",
+      "done_when": "At least one number or result comes from own research or own data, with its origin (who, when, how many)."
+    },
+    "U2": {
+      "name": "The page contains experience from its own practice",
+      "fix": "Describe a case or an insight from customer conversations, with the reason, what happened and the outcome. Use details only this organisation knows. Put the result in the case's short summary too, not only on the case page.",
+      "done_when": "At least one case or observation from customer conversations, with reason, approach and outcome."
+    },
+    "U3": {
+      "name": "The page contains its own method or a reasoned position",
+      "fix": "Explain which choice the organisation makes differently from the usual, and why. For an own method, describe the steps. A name for the method alone does not count.",
+      "done_when": "The page names one own choice, method or position and backs it with content. A brand name for a way of working alone is not enough."
+    },
+    "C1": {
+      "name": "The answer comes first and reads on its own",
+      "fix": "Rewrite opening sentences that refer back (That, Therefore, Here) into sentences that work without the previous paragraph.",
+      "done_when": "The first sentence under each heading works without the rest of the page."
+    },
+    "C2": {
+      "name": "The language is firm and backed up",
+      "fix": "Replace hedges (can, possibly, often) with a fact with a number or a source.",
+      "done_when": "Core claims contain no hedge without backing."
+    },
+    "C3": {
+      "name": "The page does not contradict itself",
+      "fix": "Make prices, names and numbers the same across the whole page.",
+      "done_when": "Every fact appears on the page in only one version."
+    },
+    "D1": {
+      "name": "Numbers have a source",
+      "fix": "Put the source and the year with every number.",
+      "done_when": "Every number has a source or an explanation of how it was measured."
+    },
+    "D2": {
+      "name": "A named customer or expert backs the result",
+      "fix": "Name a customer with the result of the work. A quote with name, role and organisation also counts. Put a concrete result in it.",
+      "done_when": "At least one named customer with a concrete result, or one quote with name, role and organisation."
+    },
+    "D3": {
+      "name": "Claims can be checked",
+      "fix": "Back superlatives with a source or remove them. Put the evidence right next to the claim. Write out quality marks, awards and certificates as text too, not only as a logo.",
+      "done_when": "No claim such as best or most chosen without a source. Quality marks, awards and certificates are also on the page as text."
+    }
+  }
+}

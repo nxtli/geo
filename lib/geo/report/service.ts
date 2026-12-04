@@ -2,6 +2,7 @@ import type {
   GeoAnalysisResult,
   GeoLeadInput,
   GeoScanResponse,
+  ReportLanguage,
 } from "../types";
 import { renderReportHtml } from "./template";
 import type { Brand } from "../brand";
@@ -18,8 +19,10 @@ export function buildReportHtml(params: {
   now?: Date;
   brand?: Brand;
 }): string {
-  const date = formatDate(params.now ?? new Date());
-  return renderReportHtml({ lead: params.lead, analysis: cleanForReader(params.analysis), date, brand: params.brand });
+  // A stored report keeps its language, so a re-render reads it from the analysis.
+  const language = params.analysis.language ?? "nl";
+  const date = formatDate(params.now ?? new Date(), language);
+  return renderReportHtml({ lead: params.lead, analysis: cleanForReader(params.analysis), date, brand: params.brand, language });
 }
 
 /** Maps an analysis onto the `geo_scan_reports` columns. */
@@ -61,8 +64,8 @@ export function buildPreview(
   };
 }
 
-function formatDate(d: Date): string {
-  return d.toLocaleDateString("nl-NL", {
+function formatDate(d: Date, language: ReportLanguage): string {
+  return d.toLocaleDateString(language === "en" ? "en-GB" : "nl-NL", {
     day: "numeric",
     month: "long",
     year: "numeric",

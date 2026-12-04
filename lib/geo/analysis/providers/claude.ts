@@ -7,7 +7,7 @@ import {
   type GeoAnalysisOutcome,
   type GeoAnalysisProvider,
 } from "../provider";
-import { GEO_SYSTEM_PROMPT, buildAnalysisPrompt } from "../prompt";
+import { buildAnalysisPrompt, geoSystemPrompt } from "../prompt";
 import { logError } from "../../logger";
 import { ANALYSIS_MODELS, candidates } from "../../models";
 
@@ -89,7 +89,7 @@ export class ClaudeAnalysisProvider implements GeoAnalysisProvider {
         effort: "low",
         format: { type: "json_schema", schema: geoAnalysisJsonSchema },
       },
-      system: GEO_SYSTEM_PROMPT,
+      system: geoSystemPrompt(input.language),
       messages: [{ role: "user", content: buildAnalysisPrompt(input) }],
     };
 

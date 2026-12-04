@@ -1,5 +1,5 @@
-import type { GeoAnalysisResult, GeoLeadInput } from "../types";
-import { SCORECARD, stepOfCriterion, stepOfDimension } from "../knowledge";
+import type { GeoAnalysisResult, GeoLeadInput, ReportLanguage } from "../types";
+import { scoreSteps, stepOfCriterion, stepOfDimension } from "../knowledge";
 import type { CategoryScore, GeoAction } from "../types";
 import { BRANDS, type Brand } from "../brand";
 
@@ -13,22 +13,33 @@ import { BRANDS, type Brand } from "../brand";
  * Category bars are colour-coded by performance and technical blockers are
  * escalated to the top so the report reads at a glance.
  */
-/** Markeert [invullen: ...] in een voorstel, zodat de lezer ziet wat nog ontbreekt. */
+/** Markeert [invullen: ...] (or the English [fill in: ...]) in een voorstel, zodat de lezer ziet wat nog ontbreekt. */
 function fillIns(escaped: string): string {
-  return escaped.replace(/\[invullen:[^\]]*\]/gi, (m) => `<span class="fill">${m}</span>`);
+  return escaped.replace(/\[(?:invullen|fill in):[^\]]*\]/gi, (m) => `<span class="fill">${m}</span>`);
 }
+
+/** Effort as the report shows it. The stored value stays laag/midden/hoog. */
+const EFFORT_EN: Record<string, string> = { laag: "low", midden: "medium", hoog: "high" };
 
 export function renderReportHtml(params: {
   lead: Pick<GeoLeadInput, "company_name" | "homepage_url" | "name">;
   analysis: GeoAnalysisResult;
   date: string;
   brand?: Brand;
+  /** The report language; Dutch when absent. */
+  language?: ReportLanguage;
 }): string {
   const { lead, analysis, date } = params;
+  const lang: ReportLanguage = params.language ?? "nl";
+  const en = lang === "en";
+  // Dutch text for the site's report, English when the caller asked for it.
+  const L = (nl: string, english: string) => (en ? english : nl);
+  const effortLabel = (effort: string) => (en ? (EFFORT_EN[effort] ?? effort) : effort);
   const brand = params.brand ?? BRANDS.nxtli;
   const col = brand.report.colors;
+  const copy = (en && brand.reportEn) || brand.report;
   const score = analysis.visibility_score;
-  const band = score >= 70 ? "Sterk" : score >= 45 ? "Gemiddeld" : "Te verbeteren";
+  const band = score >= 70 ? L("Sterk", "Strong") : score >= 45 ? L("Gemiddeld", "Average") : L("Te verbeteren", "Needs work");
   const bandColor = score >= 70 ? "#16a34a" : score >= 45 ? "#d97706" : "#dc2626";
 
   const a = analysis;
@@ -44,7 +55,7 @@ export function renderReportHtml(params: {
   );
 
   return `<!doctype html>
-<html lang="nl">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -193,21 +204,32 @@ export function renderReportHtml(params: {
   <section class="card cover">
     <div class="coverTop">
       <img class="logo" src="${esc(brand.logo.src)}" alt="${esc(brand.logo.alt)}" />
-      <button class="printbtn" type="button" onclick="window.print()">⬇ Download als PDF</button>
+      <button class="printbtn" type="button" onclick="window.print()">⬇ ${L("Download als PDF", "Download as PDF")}</button>
     </div>
-    <div class="eyebrow">${esc(brand.id === "mat" ? "Marketing AI Team · GEO-scan" : brand.product)}</div>
-    <h1>AI-vindbaarheidsrapport</h1>
-    <div class="meta">Voor <strong>${esc(a.subject_name || lead.company_name)}</strong> · <a href="${esc(lead.homepage_url)}" target="_blank" rel="noopener">${esc(lead.homepage_url)}</a> · ${esc(date)}</div>
+    <div class="eyebrow">${esc(brand.id === "mat" ? L("Marketing AI Team · GEO-scan", "Marketing AI Team · GEO scan") : brand.product)}</div>
+    <h1>${L("AI-vindbaarheidsrapport", "AI findability report")}</h1>
+    <div class="meta">${L("Voor", "For")} <strong>${esc(a.subject_name || lead.company_name)}</strong> · <a href="${esc(lead.homepage_url)}" target="_blank" rel="noopener">${esc(lead.homepage_url)}</a> · ${esc(date)}</div>
     <div class="scoreWrap">
       <div>
         <div class="score" style="color:${bandColor}">${a.unscored_reason ? "–" : score}<span style="font-size:20px;color:var(--subtle)">/100</span></div>
-        <span class="badge" style="background:${bandColor}">${a.unscored_reason ? "Geen score" : a.blocked ? "Geblokkeerd" : band}</span>
+        <span class="badge" style="background:${bandColor}">${a.unscored_reason ? L("Geen score", "No score") : a.blocked ? L("Geblokkeerd", "Blocked") : band}</span>
       </div>
       <div class="scoreside">
-        <div class="muted" style="font-size:13px;font-weight:700">Paginascore</div>
-        <div class="scoreExplain">${esc(a.unscored_reason ?? (a.blocked ? "Een AI-tool kan of mag deze pagina niet gebruiken. Daarom is de score afgetopt. Los eerst de blokkade op." : "Hoe geschikt deze pagina is om door AI-tools gelezen, begrepen en aangehaald te worden. De score meet de pagina, niet hoe vaak AI je noemt."))}</div>
+        <div class="muted" style="font-size:13px;font-weight:700">${L("Paginascore", "Page score")}</div>
+        <div class="scoreExplain">${esc(
+          a.unscored_reason ??
+            (a.blocked
+              ? L(
+                  "Een AI-tool kan of mag deze pagina niet gebruiken. Daarom is de score afgetopt. Los eerst de blokkade op.",
+                  "An AI tool cannot or may not use this page, so the score is capped. Resolve the block first.",
+                )
+              : L(
+                  "Hoe geschikt deze pagina is om door AI-tools gelezen, begrepen en aangehaald te worden. De score meet de pagina, niet hoe vaak AI je noemt.",
+                  "How well this page can be read, understood and cited by AI tools. The score measures the page, not how often AI names you.",
+                )),
+        )}</div>
         <div class="bar"><i style="width:${score}%"></i></div>
-        ${bandScale(score, bandColor)}
+        ${bandScale(score, bandColor, lang)}
       </div>
     </div>
   </section>
@@ -215,16 +237,16 @@ export function renderReportHtml(params: {
   <!-- KEY INSIGHTS — top of the report -->
   <section class="section">
     <div class="card">
-      <div class="eyebrow">Belangrijkste inzichten</div>
+      <div class="eyebrow">${L("Belangrijkste inzichten", "Key insights")}</div>
       <p class="lead" style="font-size:16px;margin-top:8px">${esc(a.short_summary)}</p>
       ${a.strengths.length || a.weaknesses.length ? `      <div class="twocol" style="margin-top:16px">
         <div class="subcard">
-          <div class="h" style="color:#15803d">Sterk</div>
-          ${ilist(a.strengths, "good", "Geen sterke punten gevonden.")}
+          <div class="h" style="color:#15803d">${L("Sterk", "Strong")}</div>
+          ${ilist(a.strengths, "good", L("Geen sterke punten gevonden.", "No strong points found."))}
         </div>
         <div class="subcard">
-          <div class="h" style="color:#c2410c">Grootste kansen</div>
-          ${ilist(a.weaknesses, "opp", "Geen kansen gevonden.")}
+          <div class="h" style="color:#c2410c">${L("Grootste kansen", "Biggest opportunities")}</div>
+          ${ilist(a.weaknesses, "opp", L("Geen kansen gevonden.", "No opportunities found."))}
         </div>
       </div>` : ""}
     </div>
@@ -233,31 +255,37 @@ export function renderReportHtml(params: {
   ${
     a.llm_visibility?.length || a.ai_answer_comparison?.improved?.answer
       ? `<section class="section"><div class="card">
-          <div class="section-head"><h2>Wat AI over je zegt</h2><span class="section-sub">${esc(a.subject_name || lead.company_name)}, steekproef bij meerdere AI-systemen</span></div>
-          <p class="muted" style="font-size:12.5px;margin:0 0 12px">Eén vraag per systeem, één keer gesteld, zonder je webadres. AI-antwoorden wisselen per keer. Lees dit als steekproef, niet als meting.</p>
+          <div class="section-head"><h2>${L("Wat AI over je zegt", "What AI says about you")}</h2><span class="section-sub">${esc(a.subject_name || lead.company_name)}${L(", steekproef bij meerdere AI-systemen", ", sample across several AI systems")}</span></div>
+          <p class="muted" style="font-size:12.5px;margin:0 0 12px">${L(
+            "Eén vraag per systeem, één keer gesteld, zonder je webadres. AI-antwoorden wisselen per keer. Lees dit als steekproef, niet als meting.",
+            "One question per system, asked once, without your web address. AI answers vary each time. Read this as a sample, not a measurement.",
+          )}</p>
           ${
             a.llm_visibility?.length
               ? `<div class="llmwrap"><table class="llm">
-                  <thead><tr><th>AI-systeem</th><th>Wat het teruggeeft</th><th>Kent je?</th></tr></thead>
+                  <thead><tr><th>${L("AI-systeem", "AI system")}</th><th>${L("Wat het teruggeeft", "What it returns")}</th><th>${L("Kent je?", "Knows you?")}</th></tr></thead>
                   <tbody>${a.llm_visibility
                     .map(
                       (r) => `<tr>
                         <td class="eng">${esc(r.engine)}</td>
                         <td class="ans">${esc(clip(r.answer, 400))}</td>
-                        <td class="fnd">${r.found ? `<span class="pill yes">Ja</span>` : `<span class="pill no">Nee</span>`}</td>
+                        <td class="fnd">${r.found ? `<span class="pill yes">${L("Ja", "Yes")}</span>` : `<span class="pill no">${L("Nee", "No")}</span>`}</td>
                       </tr>`,
                     )
                     .join("")}</tbody>
                 </table></div>`
-              : `<p class="muted">Er zijn voor deze scan geen live AI-antwoorden opgehaald.</p>`
+              : `<p class="muted">${L("Er zijn voor deze scan geen live AI-antwoorden opgehaald.", "No live AI answers were fetched for this scan.")}</p>`
           }
           ${
             a.ai_answer_comparison?.improved?.answer
               ? `<div class="ideal">
-                  <div class="h">Zo zou het idealiter moeten klinken</div>
+                  <div class="h">${L("Zo zou het idealiter moeten klinken", "How it should ideally sound")}</div>
                   <blockquote>${esc(clip(a.ai_answer_comparison.improved.answer, 600))}</blockquote>
                   ${tagLine(a.ai_answer_comparison.improved.tags, "✓")}
-                  <p class="idealnote">Zo kan een AI-tool je aanbod samenvatten als de adviezen hieronder zijn uitgevoerd. Tekst tussen [invullen: ...] vraagt om een feit van jou.</p>
+                  <p class="idealnote">${L(
+                    "Zo kan een AI-tool je aanbod samenvatten als de adviezen hieronder zijn uitgevoerd. Tekst tussen [invullen: ...] vraagt om een feit van jou.",
+                    "This is how an AI tool could summarise your offer once the advice below is carried out. Text between [fill in: ...] needs a fact from you.",
+                  )}</p>
                 </div>`
               : ""
           }
@@ -268,7 +296,7 @@ export function renderReportHtml(params: {
   <!-- QUICK WINS — also near the top -->
   ${a.quick_wins.length ? `<section class="section">
     <div class="card">
-      <div class="section-head"><h2>Snelle winst, nu te doen</h2><span class="section-sub">kleine acties, grote impact</span></div>
+      <div class="section-head"><h2>${L("Snelle winst, nu te doen", "Quick wins to do now")}</h2><span class="section-sub">${L("kleine acties, grote impact", "small actions, big impact")}</span></div>
       ${numlist(a.quick_wins, "")}
     </div>
   </section>` : ""}
@@ -276,24 +304,28 @@ export function renderReportHtml(params: {
   ${
     a.actions?.length
       ? `<section class="section"><div class="card">
-          <div class="section-head"><h2>Adviezen om uit te voeren</h2><span class="section-sub">in twee stappen, binnen elke stap op volgorde van belang</span></div>
+          <div class="section-head"><h2>${L("Adviezen om uit te voeren", "Advice to carry out")}</h2><span class="section-sub">${L("in twee stappen, binnen elke stap op volgorde van belang", "in two steps, ordered by importance within each step")}</span></div>
           <div class="acts">
-          ${actionsBySteps(a.actions)
+          ${actionsBySteps(a.actions, lang)
             .map(({ x, heading }, i) => {
               const stepHeading = heading
-                ? `<div class="step-head step-head-acts"><span class="step-num">Stap ${heading.step}</span>${esc(heading.title)}<small>${esc(heading.intro)}</small></div>`
+                ? `<div class="step-head step-head-acts"><span class="step-num">${L("Stap", "Step")} ${heading.step}</span>${esc(heading.title)}<small>${esc(heading.intro)}</small></div>`
                 : "";
-              const points = x.points ? `${String(x.points).replace(".", ",")} ${x.points === 1 ? "punt" : "punten"}` : "blokkade";
+              const points = x.points
+                ? en
+                  ? `${x.points} ${x.points === 1 ? "point" : "points"}`
+                  : `${String(x.points).replace(".", ",")} ${x.points === 1 ? "punt" : "punten"}`
+                : L("blokkade", "block");
               // Elk inhoudelijk advies toont Nu en Voorstel. Een blokkade (techniek) heeft geen tekst om te vergelijken.
               const content = x.points > 0;
               const before = x.before ? clip(x.before, 400) : "";
               const after = x.after ? clip(x.after, 700) : "";
               const nowBox = before
                 ? `<div class="act-text">${esc(before)}</div>`
-                : `<div class="act-text act-empty">Dit staat nu niet op de pagina.</div>`;
+                : `<div class="act-text act-empty">${L("Dit staat nu niet op de pagina.", "This is not on the page yet.")}</div>`;
               const newBox = after
                 ? `<div class="act-text">${fillIns(esc(after))}</div>`
-                : `<div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div>`;
+                : `<div class="act-text act-empty">${L('Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.', 'Write this text yourself. Use the test under "Done when" below.')}</div>`;
               return `${stepHeading}<article class="act">
                 <header class="act-head">
                   <span class="act-num">${i + 1}</span>
@@ -302,19 +334,19 @@ export function renderReportHtml(params: {
                 <div class="act-chips">
                   <span class="chip chip-pts">${esc(points)}</span>
                   <span class="chip">${esc(x.owner)}</span>
-                  <span class="chip">Inspanning: ${esc(x.effort)}</span>
+                  <span class="chip">${L("Inspanning", "Effort")}: ${esc(effortLabel(x.effort))}</span>
                   ${x.where ? `<span class="chip chip-where">${esc(clip(x.where, 90))}</span>` : ""}
                 </div>
                 <p class="act-why">${esc(x.why)}</p>
                 ${
                   content || before || after
                     ? `<div class="act-compare">
-                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div>${nowBox}</div>
-                        <div class="act-box act-new"><div class="act-label">Voorstel</div>${newBox}</div>
+                        <div class="act-box act-now"><div class="act-label">${L("Nu op de pagina", "On the page now")}</div>${nowBox}</div>
+                        <div class="act-box act-new"><div class="act-label">${L("Voorstel", "Proposal")}</div>${newBox}</div>
                       </div>`
                     : ""
                 }
-                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> ${esc(x.done_when)}</span></div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>${L("Klaar als", "Done when")}:</strong> ${esc(x.done_when)}</span></div>
               </article>`;
             })
             .join("")}
@@ -326,13 +358,13 @@ export function renderReportHtml(params: {
   <!-- SCORE BREAKDOWN -->
   ${a.category_scores.length ? `  <section class="section">
     <div class="card">
-      <div class="section-head"><h2>Hoe de score is opgebouwd</h2><span class="section-sub">per onderdeel, kleur toont de prestatie</span></div>
+      <div class="section-head"><h2>${L("Hoe de score is opgebouwd", "How the score is built up")}</h2><span class="section-sub">${L("per onderdeel, kleur toont de prestatie", "per part, colour shows the performance")}</span></div>
       ${
         a.category_scores.length
-          ? scoreGroups(a.category_scores)
+          ? scoreGroups(a.category_scores, lang)
               .map(
                 (g) =>
-                  (g.title ? `<div class="step-head"><span class="step-num">Stap ${g.step}</span>${esc(g.title)}</div>` : "") +
+                  (g.title ? `<div class="step-head"><span class="step-num">${L("Stap", "Step")} ${g.step}</span>${esc(g.title)}</div>` : "") +
                   g.rows
                     .map(
                       (c) => `<div class="rowscore">
@@ -344,8 +376,8 @@ export function renderReportHtml(params: {
                     .join(""),
               )
               .join("") +
-            `<div class="rowtotal"><span>Totaalscore</span><span style="color:${bandColor}">${score}/100</span></div>`
-          : `<p class="muted">Geen onderverdeling beschikbaar.</p>`
+            `<div class="rowtotal"><span>${L("Totaalscore", "Total score")}</span><span style="color:${bandColor}">${score}/100</span></div>`
+          : `<p class="muted">${L("Geen onderverdeling beschikbaar.", "No breakdown available.")}</p>`
       }
     </div>
   </section>` : ""}
@@ -353,26 +385,32 @@ export function renderReportHtml(params: {
   <!-- TECHNICAL CHECK -->
   <section class="section">
     <div class="card">
-      <div class="section-head"><h2>Technische check</h2><span class="section-sub">kan AI je pagina lezen & vertrouwen?</span></div>
+      <div class="section-head"><h2>${L("Technische check", "Technical check")}</h2><span class="section-sub">${L("kan AI je pagina lezen & vertrouwen?", "can AI read & trust your page?")}</span></div>
       ${
         a.technical_checks.length
           ? (hasBlocker
-              ? `<div class="callout"><strong>Let op — er is een harde blokker.</strong> Zolang die niet is opgelost, kunnen AI-tools je pagina niet of nauwelijks gebruiken. Dit weegt zwaarder dan de inhoudelijke score.</div>`
+              ? `<div class="callout">${L(
+                  "<strong>Let op — er is een harde blokker.</strong> Zolang die niet is opgelost, kunnen AI-tools je pagina niet of nauwelijks gebruiken. Dit weegt zwaarder dan de inhoudelijke score.",
+                  "<strong>Note — there is a hard blocker.</strong> Until it is resolved, AI tools can barely use your page, if at all. This weighs more than the content score.",
+                )}</div>`
               : "") +
             techSorted
               .map(
                 (t) => `<div class="tcheck${t.status === "blokker" ? " blk" : ""}">
                   <div class="lbl">${esc(t.label)}</div>
-                  <div class="det">${techBadge(t.status)} ${esc(t.detail)}</div>
+                  <div class="det">${techBadge(t.status, lang)} ${esc(t.detail)}</div>
                 </div>`,
               )
               .join("") +
             (a.hygiene?.length
-              ? `<p class="muted" style="font-size:12.5px;margin:14px 0 4px;font-weight:700">Gemeld, telt niet mee in de score</p>` +
+              ? `<p class="muted" style="font-size:12.5px;margin:14px 0 4px;font-weight:700">${L("Gemeld, telt niet mee in de score", "Reported, does not count towards the score")}</p>` +
                 a.hygiene.map((t) => `<div class="tcheck"><div class="lbl">${esc(t.label)}</div><div class="det">${esc(t.detail)}</div></div>`).join("")
               : "") +
-            `<p class="muted" style="font-size:12.5px;margin-top:12px">Deze checks zijn door code gemeten, niet door een taalmodel ingeschat. Snelheid (Core Web Vitals) is niet gemeten.</p>`
-          : `<p class="muted">Geen technische check beschikbaar.</p>`
+            `<p class="muted" style="font-size:12.5px;margin-top:12px">${L(
+              "Deze checks zijn door code gemeten, niet door een taalmodel ingeschat. Snelheid (Core Web Vitals) is niet gemeten.",
+              "These checks were measured by code, not estimated by a language model. Speed (Core Web Vitals) was not measured.",
+            )}</p>`
+          : `<p class="muted">${L("Geen technische check beschikbaar.", "No technical check available.")}</p>`
       }
     </div>
   </section>
@@ -380,7 +418,7 @@ export function renderReportHtml(params: {
   <!-- DETAIL -->
   ${a.what_ai_understands ? `  <section class="section">
     <div class="card">
-      <div class="section-head"><h2>Wat AI van je site begrijpt</h2></div>
+      <div class="section-head"><h2>${L("Wat AI van je site begrijpt", "What AI understands about your site")}</h2></div>
       <p>${esc(a.what_ai_understands)}</p>
       ${a.likely_ai_positioning ? `<p class="quote">${esc(a.likely_ai_positioning)}</p>` : ""}
     </div>
@@ -389,7 +427,7 @@ export function renderReportHtml(params: {
   ${
     a.missing_signals.length
       ? `<section class="section"><div class="card">
-          <div class="section-head"><h2>Ontbrekende signalen</h2><span class="section-sub">vertrouwen & bewijs</span></div>
+          <div class="section-head"><h2>${L("Ontbrekende signalen", "Missing signals")}</h2><span class="section-sub">${L("vertrouwen & bewijs", "trust & evidence")}</span></div>
           ${ilist(a.missing_signals, "opp", "")}
         </div></section>`
       : ""
@@ -398,7 +436,7 @@ export function renderReportHtml(params: {
   ${
     a.content_gaps.length
       ? `<section class="section"><div class="card">
-          <div class="section-head"><h2>Content gaps</h2><span class="section-sub">wat nog mist</span></div>
+          <div class="section-head"><h2>Content gaps</h2><span class="section-sub">${L("wat nog mist", "what is still missing")}</span></div>
           ${ilist(a.content_gaps, "gap", "")}
         </div></section>`
       : ""
@@ -407,7 +445,7 @@ export function renderReportHtml(params: {
   ${
     a.recommended_pages.length
       ? `<section class="section"><div class="card">
-          <div class="section-head"><h2>Aanbevolen pagina's om te maken</h2><span class="section-sub">vergroot je AI-vindbaarheid</span></div>
+          <div class="section-head"><h2>${L("Aanbevolen pagina's om te maken", "Recommended pages to create")}</h2><span class="section-sub">${L("vergroot je AI-vindbaarheid", "increase your AI findability")}</span></div>
           ${ilist(a.recommended_pages, "gap", "")}
         </div></section>`
       : ""
@@ -416,7 +454,7 @@ export function renderReportHtml(params: {
   ${
     a.suggested_homepage_copy_improvements.length
       ? `<section class="section"><div class="card">
-          <div class="section-head"><h2>Verbetervoorstellen voor je homepage-copy</h2></div>
+          <div class="section-head"><h2>${L("Verbetervoorstellen voor je homepage-copy", "Suggested improvements to your homepage copy")}</h2></div>
           ${a.suggested_homepage_copy_improvements.map((s) => `<p class="quote">${esc(s)}</p>`).join("")}
         </div></section>`
       : ""
@@ -425,7 +463,7 @@ export function renderReportHtml(params: {
   ${
     a.recommended_faq_questions.length
       ? `<section class="section"><div class="card">
-          <div class="section-head"><h2>Klantvragen die je pagina nog niet beantwoordt</h2><span class="section-sub">beantwoord ze op de pagina</span></div>
+          <div class="section-head"><h2>${L("Klantvragen die je pagina nog niet beantwoordt", "Customer questions your page does not answer yet")}</h2><span class="section-sub">${L("beantwoord ze op de pagina", "answer them on the page")}</span></div>
           ${ilist(
             a.recommended_faq_questions.map((q) => ({ title: q.question, sub: q.why })),
             "gap",
@@ -438,14 +476,14 @@ export function renderReportHtml(params: {
   ${
     a.thirty_day_action_plan.length
       ? `<section class="section"><div class="card highlight">
-          <div class="section-head"><h2>30-dagen actieplan</h2><span class="section-sub">jouw stappenplan voor de komende maand</span></div>
+          <div class="section-head"><h2>${L("30-dagen actieplan", "30-day action plan")}</h2><span class="section-sub">${L("jouw stappenplan voor de komende maand", "your step-by-step plan for the coming month")}</span></div>
           <ul class="ilist">
             ${a.thirty_day_action_plan
               .map(
                 (act, i) => `<li>
                   <span class="mk mk-num">${i + 1}</span>
                   <span class="t"><strong>${esc(act.title)}</strong>
-                    <small>${esc(act.why)} · <em>inspanning: ${esc(act.effort)}</em></small></span>
+                    <small>${esc(act.why)} · <em>${L("inspanning", "effort")}: ${esc(effortLabel(act.effort))}</em></small></span>
                 </li>`,
               )
               .join("")}
@@ -455,23 +493,23 @@ export function renderReportHtml(params: {
   }
 
   <div class="cta">
-    <strong>${esc(brand.report.ctaTitle)}</strong>
-    <p style="margin:.5em 0 14px">${esc(brand.report.ctaBody)}</p>
-    <a href="${esc(strategyUrl)}" style="display:inline-block;background:var(--brand);color:#fff;font-weight:700;padding:11px 20px;border-radius:999px;text-decoration:none">${esc(brand.report.ctaButton)}</a>
-    <div class="cta-url">Of ga naar <a href="${esc(strategyUrl)}">${esc(strategyUrl.replace(/^https?:\/\//, ""))}</a></div>
+    <strong>${esc(copy.ctaTitle)}</strong>
+    <p style="margin:.5em 0 14px">${esc(copy.ctaBody)}</p>
+    <a href="${esc(strategyUrl)}" style="display:inline-block;background:var(--brand);color:#fff;font-weight:700;padding:11px 20px;border-radius:999px;text-decoration:none">${esc(copy.ctaButton)}</a>
+    <div class="cta-url">${L("Of ga naar", "Or go to")} <a href="${esc(strategyUrl)}">${esc(strategyUrl.replace(/^https?:\/\//, ""))}</a></div>
   </div>
 
   ${
     a.scope_notes?.length
       ? `<section class="section"><div class="card">
-          <div class="section-head"><h2>Wat deze scan wel en niet meet</h2></div>
+          <div class="section-head"><h2>${L("Wat deze scan wel en niet meet", "What this scan does and does not measure")}</h2></div>
           ${ilist(a.scope_notes, "gap", "")}
         </div></section>`
       : ""
   }
 
   <div class="foot">
-    ${esc(brand.report.foot)}
+    ${esc(copy.foot)}
   </div>
 </div>
 </body>
@@ -531,11 +569,12 @@ function barColor(score: number, max: number): string {
 }
 
 /** The 0–44 / 45–69 / 70–100 band scale, with the active band highlighted. */
-function bandScale(score: number, activeColor: string): string {
+function bandScale(score: number, activeColor: string, lang: ReportLanguage): string {
+  const en = lang === "en";
   const segs = [
-    { label: "0–44 Te verbeteren", active: score < 45 },
-    { label: "45–69 Gemiddeld", active: score >= 45 && score < 70 },
-    { label: "70–100 Sterk", active: score >= 70 },
+    { label: en ? "0–44 Needs work" : "0–44 Te verbeteren", active: score < 45 },
+    { label: en ? "45–69 Average" : "45–69 Gemiddeld", active: score >= 45 && score < 70 },
+    { label: en ? "70–100 Strong" : "70–100 Sterk", active: score >= 70 },
   ];
   return `<div class="bands">${segs
     .map(
@@ -545,12 +584,13 @@ function bandScale(score: number, activeColor: string): string {
     .join("")}</div>`;
 }
 
-function techBadge(status: string): string {
+function techBadge(status: string, lang: ReportLanguage): string {
+  const en = lang === "en";
   const map: Record<string, { bg: string; label: string }> = {
-    goed: { bg: "#16a34a", label: "Goed" },
-    aandacht: { bg: "#d97706", label: "Aandacht" },
-    blokker: { bg: "#dc2626", label: "Blokker" },
-    onbekend: { bg: "#94a3b8", label: "Onbekend" },
+    goed: { bg: "#16a34a", label: en ? "Good" : "Goed" },
+    aandacht: { bg: "#d97706", label: en ? "Attention" : "Aandacht" },
+    blokker: { bg: "#dc2626", label: en ? "Blocker" : "Blokker" },
+    onbekend: { bg: "#94a3b8", label: en ? "Unknown" : "Onbekend" },
   };
   const s = map[status] ?? map.onbekend;
   return `<span class="tbadge" style="background:${s.bg}">${s.label}</span>`;
@@ -568,15 +608,19 @@ const STEP_INTRO: Record<1 | 2, string> = {
   1: "Een AI-tool gebruikt alleen pagina's die hij vindt en kan lezen. Begin daarom hier. Vermeldingen op andere sites tellen ook mee, maar die ziet deze scan niet.",
   2: "Is je pagina gevonden, dan kiest de AI-tool welke pagina's hij als bron gebruikt. Deze adviezen maken je pagina daar geschikter voor.",
 };
+const STEP_INTRO_EN: Record<1 | 2, string> = {
+  1: "An AI tool only uses pages it finds and can read, so start here. Mentions on other sites count too, but this scan cannot see them.",
+  2: "Once your page is found, the AI tool chooses which pages it uses as a source. This advice makes your page a better fit for that.",
+};
 
 /**
  * Deelt de onderdelen van de score in over de twee stappen. Een rapport van een
  * oudere scorecard kent die indeling niet en blijft één lijst.
  */
-function scoreGroups(rows: CategoryScore[]): Array<{ step: number; title: string; rows: CategoryScore[] }> {
+function scoreGroups(rows: CategoryScore[], lang: ReportLanguage): Array<{ step: number; title: string; rows: CategoryScore[] }> {
   const steps = rows.map((r) => stepOfDimension(r.key));
   if (steps.some((s) => s === null)) return [{ step: 0, title: "", rows }];
-  return SCORECARD.steps
+  return scoreSteps(lang)
     .map((s) => ({ step: s.step, title: s.title, rows: rows.filter((_, i) => steps[i] === s.step) }))
     .filter((g) => g.rows.length > 0);
 }
@@ -584,12 +628,14 @@ function scoreGroups(rows: CategoryScore[]): Array<{ step: number; title: string
 /** Zet de adviezen in de volgorde van de twee stappen en markeert waar een stap begint. */
 function actionsBySteps(
   actions: GeoAction[],
+  lang: ReportLanguage,
 ): Array<{ x: GeoAction; heading: { step: number; title: string; intro: string } | null }> {
   const out: Array<{ x: GeoAction; heading: { step: number; title: string; intro: string } | null }> = [];
-  for (const s of SCORECARD.steps) {
+  const intro = lang === "en" ? STEP_INTRO_EN : STEP_INTRO;
+  for (const s of scoreSteps(lang)) {
     // Een blokkade (0 punten) hoort altijd bij stap 1: zonder toegang wordt de pagina niet gevonden.
     const inStep = actions.filter((a) => (a.points > 0 ? stepOfCriterion(a.criterion) : 1) === s.step);
-    inStep.forEach((x, i) => out.push({ x, heading: i === 0 ? { step: s.step, title: s.title, intro: STEP_INTRO[s.step] } : null }));
+    inStep.forEach((x, i) => out.push({ x, heading: i === 0 ? { step: s.step, title: s.title, intro: intro[s.step] } : null }));
   }
   return out;
 }

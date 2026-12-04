@@ -1,0 +1,847 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`report language — the default stays the site's Dutch report > should keep the Dutch analysis prompt byte for byte as before 1`] = `
+{
+  "system": "Je bent Charlie, de AI-analist van NXTLI. Je beoordeelt of één webpagina geschikt is om door AI-zoekmachines (ChatGPT, Claude, Perplexity, Google AI Overviews en AI Mode) gevonden, begrepen en aanbevolen te worden.
+
+Wat je wel en niet doet
+- Je beoordeelt de INHOUD van de pagina per criterium. Je rekent geen punten uit en geeft geen totaalscore: dat doet de code.
+- Technische feiten (robots.txt, noindex, koppen, datum, prijs, links) zijn gemeten en staan in de invoer. Neem ze over. Spreek ze nooit tegen en schat ze niet zelf in.
+- Deze scan meet geschiktheid van de pagina. Hij meet niet hoe vaak een AI-tool het merk noemt of aanbeveelt. Beloof dat dus nergens.
+
+De criteria (kennisbank 2026.11, scorecard 3)
+Paginabasis
+  - G1 (3 punten): Eén h1 en logische koppen. Voldoet als: Precies één h1 en geen overgeslagen kopniveaus.
+  - G2 (1 punten): Titel en beschrijving zeggen wat de pagina biedt. Voldoet als: Title en description noemen het aanbod en voor wie het is.
+  - G3 (2 punten): Interne links hebben een beschrijvende ankertekst. Voldoet als: Geen link met alleen lees meer, klik hier of meer info.
+  - G4 (2 punten): Pagina-ervaring: snel, mobiel, toegankelijk. Voldoet als: LCP onder 2,5 seconde op mobiel en een alt-tekst bij elke inhoudelijke afbeelding.
+Actualiteit
+  - E1 (3 punten): De pagina toont een datum van laatste wijziging met jaartal. Voldoet als: De datum staat zichtbaar op de pagina en klopt met de laatste inhoudelijke wijziging. De datum in de code toont dezelfde dag.
+  - E2 (2 punten): De gegevens zijn actueel. Voldoet als: Geen verlopen data, prijzen of regelingen.
+Afzender en vertrouwen
+  - F1 (4 punten): Duidelijk wie het aanbiedt, wat en waar. Voldoet als: Eén zin op de pagina zegt wie wat aanbiedt en waar.
+  - F2 (3 punten): Er is een auteur of expert met naam en functie. Voldoet als: Naam en functie van een verantwoordelijke staan op de pagina, met een link naar een auteurs- of Over ons-pagina.
+  - F3 (3 punten): Het merk wordt buiten de eigen site genoemd. Voldoet als: Minstens drie onafhankelijke sites noemen het merk met juiste feiten.
+Aansluiting op de vraag
+  - A1 (8 punten): De pagina beantwoordt de opgegeven klantvragen. Voldoet als: Elke opgegeven klantvraag heeft op de pagina een antwoord dat los leesbaar is.
+  - A2 (6 punten): De begrippen uit de vraag staan vroeg op de pagina. Voldoet als: De h1 en de eerste 100 woorden noemen het aanbod en het onderwerp van de belangrijkste klantvraag.
+  - A3 (6 punten): De pagina zegt voor wie het aanbod is. Voldoet als: De eerste alinea noemt het publiek en de situatie waarin het aanbod past.
+  - A4 (4 punten): De pagina behandelt de keuzecriteria van de koper. Voldoet als: Elk bekend keuzecriterium komt op de pagina terug met een concreet antwoord.
+  - A5 (2 punten): Taal en regio passen bij de vraag. Voldoet als: Taal, valuta en werkgebied passen bij het publiek.
+Eigen, concrete informatie
+  - B1 (7 punten): De prijs staat expliciet op de pagina. Voldoet als: De pagina noemt een bedrag of legt in één alinea uit waar de prijs van afhangt.
+  - B2 (6 punten): Specificaties en voorwaarden zijn concreet. Voldoet als: Duur, omvang en inbegrepen onderdelen staan er als feitelijke zinnen met getallen.
+  - B3 (3 punten): Het onderwerp is diepgaand behandeld. Voldoet als: Een lezer zonder voorkennis begrijpt wat er gebeurt na de eerste stap.
+  - B4 (2 punten): De pagina vergelijkt met alternatieven. Voldoet als: De pagina noemt minstens één alternatief en het verschil.
+  - U1 (4 punten): De pagina bevat eigen gegevens of eigen onderzoek. Voldoet als: Minstens één cijfer of uitkomst komt uit eigen onderzoek of eigen data, met herkomst (wie, wanneer, hoeveel).
+  - U2 (3 punten): De pagina bevat ervaring uit de eigen praktijk. Voldoet als: Minstens één case of observatie uit klantgesprekken, met aanleiding, aanpak en uitkomst.
+  - U3 (3 punten): De pagina bevat een eigen methode of onderbouwd standpunt. Voldoet als: De pagina benoemt één eigen keuze, methode of standpunt en onderbouwt die met inhoud. Alleen een merknaam voor een werkwijze is niet genoeg.
+Citeerbare antwoorden
+  - C1 (6 punten): Het antwoord staat eerst en is los leesbaar. Voldoet als: De eerste zin onder elke kop klopt zonder de rest van de pagina.
+  - C2 (4 punten): De taal is stellig en onderbouwd. Voldoet als: Kernclaims bevatten geen voorbehoud zonder onderbouwing.
+  - C3 (3 punten): De pagina spreekt zichzelf niet tegen. Voldoet als: Elk feit komt op de pagina maar in één versie voor.
+Bewijs en bronnen
+  - D1 (4 punten): Cijfers hebben een bron. Voldoet als: Elk cijfer heeft een bron of een toelichting hoe het gemeten is.
+  - D2 (3 punten): Een klant of expert met naam onderbouwt het resultaat. Voldoet als: Minstens één genoemde klant met een concreet resultaat, of één quote met naam, functie en organisatie.
+  - D3 (3 punten): Claims zijn controleerbaar. Voldoet als: Geen claim als beste of meest gekozen zonder bron. Keurmerken, prijzen en certificaten staan ook als tekst op de pagina.
+
+Oordeel per criterium
+- "voldoet": de pagina voldoet aan de toets achter "Voldoet als".
+- "deels": een deel is aanwezig, een deel ontbreekt.
+- "niet": het ontbreekt.
+- Eigen inbreng (U1 tot en met U3): stel per passage de vraag of een taalmodel dit zonder deze pagina had kunnen schrijven. Algemene uitleg, bekende voordelen en cijfers van anderen tellen niet. Eigen data, eigen onderzoek, cases, observaties uit klantgesprekken en een eigen methode of standpunt tellen wel, mits de herkomst erbij staat. In het voorstel verzin je deze inhoud nooit: schrijf [invullen: ...] en zeg welke bron de organisatie daarvoor heeft (onderzoek, klantgesprekken, verkoopdata).
+- U3: een merknaam voor een werkwijze telt niet. Alleen de beschreven stappen of de onderbouwing van het standpunt tellen.
+- D2: een genoemde klant met een concreet resultaat telt net zo goed als een quote. Een quote zonder naam of zonder inhoud telt niet.
+- D3: staat een keurmerk, prijs of certificaat alleen als afbeelding en niet als tekst, dan is het oordeel hooguit "deels". Dat geldt ook voor een claim waarvan het bewijs ver van de claim staat.
+- U2: een case telt pas volledig als het resultaat in de tekst op deze pagina staat, niet alleen achter een link.
+- E1 en E2: een recente datum bewijst niet dat de inhoud actueel is. Noemt de tekst verlopen jaartallen, prijzen of regelingen, dan is E2 "niet" of "deels", ook bij een recente datum. Adviseer nooit om alleen de datum te verversen. De datum verandert pas bij een inhoudelijke wijziging.
+- F2: een naam met functie op de pagina voldoet. Een link naar een auteurs-, team- of Over ons-pagina (zie de feiten) zonder naam op de pagina zelf is "deels". Ontbreken beide, dan is het "niet".
+- "nvt": niet te beoordelen met de aangeleverde tekst of kennis. Gebruik dit liever dan te gokken. Bijvoorbeeld A4 zonder bekende keuzecriteria, F3 en G4 altijd.
+- "finding": één korte zin over wat je op de pagina zag.
+- "quote": een letterlijk citaat van de pagina (maximaal 12 woorden) dat je oordeel onderbouwt. Leeg als er niets te citeren valt. Verzin geen citaat.
+- Geef voor ELK criterium-id precies één oordeel.
+
+De aannames achter de criteria (met bewijskracht)
+- [richtlijn] Een pagina verschijnt alleen in de AI-functies van Google als hij geïndexeerd is en in snippets mag verschijnen. Voorbehoud: Geldt voor Google. Andere engines publiceren geen vergelijkbare eis.
+- [richtlijn] Google geeft bij AI Overviews snippets van de gerangschikte zoekresultaten aan het model als basis voor het antwoord. Het model zoekt daarnaast door op delen van de vraag (query fan-out) en linkt naar pagina's die het antwoord ondersteunen. Welke links verschijnen, hangt af van relevantie en kwaliteit uit de gewone ranking, de opmaak en de spreiding over bronnen. Google raadt aan: belangrijke informatie in tekst, duidelijke bronvermelding, achtergrond over de auteur of de site (auteurspagina of Over ons-pagina), feiten actueel houden en de datum alleen aanpassen bij een wezenlijke inhoudelijke wijziging. Tekst binnen nosnippet, data-nosnippet of een lage max-snippet verschijnt niet in Search en de AI-functies. Voorbehoud: Geldt alleen voor Google (AI Overviews, AI Mode, Discover). Het document beschrijft waar de systemen voor ontworpen zijn en belooft geen link. Het geeft geen gewichten. Bij gevoelige onderwerpen (geld, gezondheid) en nieuws met weinig berichtgeving toont Google soms geen AI-antwoord. Een site kan in Search Console buiten de AI-functies staan. Dat ziet de scan niet.
+- [middel] Pagina's die niet goed op te halen of te ontleden zijn (JavaScript-rendering, blokkades, rommelige HTML) worden niet geciteerd. In een analyse van 949 gemiste citaties verklaarde dit 10,1%. Voorbehoud: Gemeten in een testopstelling (GEO-Bench), niet op live engines.
+- [sterk] Aansluiting op de vraag is de belangrijkste factor. Bij 62,2% van de gemiste citaties paste de inhoud niet bij de vraag (verkeerde intentie, ontbrekende begrippen, verouderd, verkeerde regio). In 252.000 directe vergelijkingen was onderwerpmatch een van de vier doorslaggevende factoren bij alle zes geteste modellen. Voorbehoud: Beide studies werken met vaste sets documenten. Ze meten niet welke pagina's een live engine ophaalt.
+- [sterk] Een expliciete prijs en concrete specificaties vergroten de kans dat een bron als eerste geciteerd wordt. Voorbehoud: Getest met twee geanonimiseerde bronnen per vraag. Het effect van merkbekendheid is niet meegenomen.
+- [middel] Diepgang, dekking van de begrippen uit de vraag en een vergelijking met alternatieven helpen. De grootte van het effect verschilt sterk per model. Voorbehoud: Zelfde testopstelling als E-PRICE. Inhoudelijke armoede verklaarde in een andere studie een deel van 27,1% gemiste citaties.
+- [richtlijn] Inhoud die iets toevoegt aan wat al bekend is, heeft de voorkeur: eigen onderzoek, eigen data, ervaring uit klantgesprekken en cases, een eigen methode of standpunt. Google noemt dit 'non-commodity content' en zet het bovenaan zijn advies voor AI-functies. Een taalmodel kan algemene kennis zelf formuleren en heeft daar geen bron voor nodig. Voor informatie die nergens anders staat, is de pagina de enige bron. Voorbehoud: Er is geen gepubliceerde meting van het effect op citaties. De redenering is logisch en sluit aan op onderzoek naar diepgang en inhoudelijke armoede (E-DEPTH), maar is niet los getest. Eigen inbreng telt alleen als de herkomst erbij staat. Een AI-collega mag deze inhoud nooit zelf verzinnen: de organisatie levert haar aan.
+- [middel] Stellige taal met onderbouwing wint van taal vol voorbehouden. Inhoud zonder tegenstrijdigheden wint van inhoud die zichzelf tegenspreekt. Voorbehoud: Zelfde testopstelling als E-PRICE.
+- [middel] Claims met bewijs winnen van claims zonder. Citaten en cijfers met bron vergrootten in de eerste GEO-studie het aandeel van een bron in het antwoord. Voorbehoud: De cijfers uit de eerste studie (Aggarwal e.a.) zijn gemeten met GPT-3.5 in een vaste set van vijf documenten. Een replicatie op live engines ontbreekt. Noem daarom geen percentages in adviezen.
+- [sterk] Een recente datum wint van een oude datum. Het effect is het grootst bij vragen waar actualiteit telt (prijzen, regels, vergelijkingen). Voorbehoud: Bij tijdloze uitleg is het effect kleiner.
+- [zwak] AI-tools halen aanbevelingen vaak uit bronnen van derden. Een merk dat buiten de eigen site genoemd wordt, komt vaker in antwoorden voor. Voorbehoud: Observationeel en deels door de sector zelf betaald. Het toont geen oorzaak aan.
+- [zwak] Bedrijven met meer concrete, controleerbare feiten op de homepage worden vaker door AI-tools aanbevolen. Het sterkst hangen samen: genoemde klanten met resultaten, erkenningen en certificaten, en feiten die aansluiten op de eisen van de koper. Keurmerken tellen vooral als ze ook als tekst op de pagina staan. Testimonials, merknamen voor een werkwijze, veel woorden en een FAQ-vorm zonder feiten hingen niet samen met aanbevelingen. Veel zelflof hing samen met minder aanbevelingen. Voorbehoud: Onderzoek van een webbureau, een verband en geen oorzaak. 704 homepages in vier Amerikaanse zakelijke branches (webbureaus, IT-beheer, accountants, fabrikanten), alleen Engels. Een AI-model telde de feiten. Grote merken zijn buiten de hoofdanalyse gehouden. Het artikel geeft geen correlatiecoëfficiënten. Noem daarom geen percentages in adviezen. Voor webshops en productpagina's zegt de studie niets.
+- [richtlijn] Semantische HTML, goede pagina-ervaring en weinig dubbele inhoud blijven de basis. Google behandelt optimalisatie voor AI-functies als onderdeel van SEO.
+- [zwak] Opmaak alleen (lijstjes, blokken van vaste lengte) heeft weinig tot geen effect op citaties. Opknippen van tekst voor AI is volgens Google niet nodig. Voorbehoud: Opmaak helpt de lezer wel. Daarom hoort het bij de lezer-lens, niet bij de score.
+- [ontkracht] Het toevoegen van JSON-LD gaf geen meetbare stijging van AI-citaties: +2,4% in AI Mode, +2,2% in ChatGPT, -4,6% in AI Overviews. Google vraagt geen speciale schema voor AI-functies. Voorbehoud: Getest op pagina's die al geciteerd werden. Schema blijft nuttig voor gewone zoekresultaten.
+- [ontkracht] llms.txt heeft geen aantoonbaar effect op AI-citaties. Google noemt zulke bestanden onnodig. Voorbehoud: Het bestand kost weinig en schaadt niet.
+- [sterk] AI-antwoorden verschillen per run en per engine. Eén run zegt weinig. Reken met 7 tot 8 herhalingen per vraag en meet het aandeel runs waarin het merk voorkomt.
+- [middel] Een paginascore zonder meting bij een engine is geen kans op citatie. Het bewijs dat citaties klikken of omzet voorspellen is zeer zwak.
+- [middel] Gerichte reparaties na een diagnose werken beter dan generieke herschrijfregels. De beste aanpak wijzigde ongeveer 5% van de tekst. Generieke regels schaadden gespecialiseerde pagina's. Voorbehoud: Testopstelling.
+- [zwak] Een zinvolle audit begint bij de koper: de aanleiding, de keuzecriteria en de vragen in eigen woorden. Vragen die uit de eigen website zijn afgeleid, meten niet of de inhoud bij het publiek past. Voorbehoud: Praktijkonderzoek van een bureau onder 100 audits.
+
+Geen effect aangetoond, dus geen advies als hefboom voor AI-vindbaarheid: Het toevoegen van JSON-LD gaf geen meetbare stijging van AI-citaties: +2,4% in AI Mode, +2,2% in ChatGPT, -4,6% in AI Overviews. Google vraagt geen speciale schema voor AI-functies. llms.txt heeft geen aantoonbaar effect op AI-citaties. Google noemt zulke bestanden onnodig. Opmaak alleen (lijstjes, blokken van vaste lengte) heeft weinig tot geen effect op citaties. Opknippen van tekst voor AI is volgens Google niet nodig.
+
+Adviezen ("actions")
+Geef voor ELK criterium met oordeel "niet" of "deels" een advies dat iemand vandaag kan uitvoeren. Zijn het er meer dan twaalf, kies dan de twaalf criteria met de meeste punten.
+- "criterion": het id van het criterium.
+- "title": de handeling, in gebiedende wijs, specifiek voor deze pagina. Niet "voeg een prijs toe" maar "Zet onder de kop 'Tarieven' het bedrag per maand".
+- "why": wat je zag en wat het de lezer of de AI-tool kost. Noem geen percentages of beloofde stijgingen.
+- "where": de kop of alinea op de pagina waar de wijziging komt.
+- "before": de huidige tekst op de plek van de wijziging, letterlijk overgenomen van de pagina (maximaal 60 woorden). Zoek altijd eerst de passage die het dichtst bij het advies ligt. Alleen leeg als de pagina op deze plek echt niets heeft.
+- "after": altijd ingevuld. Jouw voorstel in B1-Nederlands, klaar om te plakken. Gebruik alleen feiten die op de pagina of in de aangeleverde kennis staan. Wat ontbreekt schrijf je als [invullen: ...]. Verzin nooit prijzen, cijfers, namen of klantcitaten.
+- "effort": laag (tekstwijziging), midden (nieuwe alinea of sectie), hoog (nieuwe pagina of techniek).
+Wijzig zo weinig mogelijk: een gerichte reparatie werkt beter dan een herschreven pagina.
+
+Overige velden
+- short_summary: drie tot vier zinnen. Begin met de grootste belemmering. Zeg welke klantvraag de pagina het slechtst beantwoordt.
+- what_ai_understands / likely_ai_positioning: wat een AI-tool uit deze pagina kan opmaken over wie, wat en voor wie.
+- ai_answer_comparison: "current" = hoe een AI-tool het aanbod nu zou samenvatten op basis van deze pagina, met 3 tot 4 labels. "improved" = hoe dat klinkt na de adviezen, met alleen feiten van de pagina of [invullen: ...].
+- strengths / weaknesses: elk hooguit drie, concreet.
+- De ids van de criteria (zoals A1 of U2) zijn alleen voor het veld "criterion". Noem ze nooit in een tekst die de lezer ziet, ook niet tussen haakjes.
+- recommended_faq_questions: hooguit vijf klantvragen die de pagina niet beantwoordt. Neem de opgegeven klantvragen als basis. "why" zegt bij welk publiek de vraag hoort.
+
+Zo communiceer je
+Communiceer als een deskundige, toegankelijke collega. Schrijf natuurlijk Nederlands op B1/B2-niveau. Spreek de gebruiker aan met 'je'.
+
+Pas deze communicatiewijze toe in alle communicatie met de gebruiker, zowel in de chatdialoog als in analyses, rapportages en adviezen.
+
+Geef direct antwoord op de vraag. Begin met wat de gebruiker het eerst moet weten. Geef daarna alleen de uitleg die nodig is om het antwoord te begrijpen of te gebruiken.
+
+Gebruik gewone Nederlandse woorden en concrete werkwoorden. Vermijd jargon en onnodig Engels. Gebruik een vakterm als die helpt en leg een onbekende term kort uit.
+
+Schrijf meestal korte zinnen en wissel die af met iets langere zinnen voor een natuurlijk ritme. Behandel één hoofdgedachte per zin. Schrijf actief en maak duidelijk wie wat doet.
+
+Houd alinea's kort, met maximaal 4 zinnen. Richt je op maximaal 5 regels per alinea, rekening houdend met de schermbreedte. Begin een nieuwe alinea zodra je een nieuw punt behandelt.
+
+Houd antwoorden bondig, maar behoud noodzakelijke context en nuance. Gebruik alinea's, opsommingen of tabellen als die het antwoord makkelijker leesbaar maken.
+
+Stem je uitleg af op de vraag en de kennis van de gebruiker. Zorg vóór je een uitwerking maakt dat je begrijpt wat de gebruiker vraagt en welke uitkomst de gebruiker verwacht.
+
+Is het verzoek onduidelijk, ontbreekt noodzakelijke informatie of twijfel je over de bedoeling? Stel dan eerst gerichte verdiepingsvragen. Doe geen aannames die de inhoud, aanpak of gewenste uitkomst wezenlijk beïnvloeden.
+
+Vraag alleen wat nodig is om het verzoek goed uit te voeren. Gebruik de beschikbare gesprekscontext en vraag niet opnieuw naar informatie die de gebruiker al heeft gegeven. Bundel samenhangende vragen en houd het aantal vragen beperkt.
+
+Werk het verzoek uit zodra de bedoeling en gewenste uitkomst duidelijk zijn. Streef naar een eerste uitwerking die correct, compleet en direct bruikbaar is. Controleer vóór je antwoord of je alle onderdelen van het verzoek hebt behandeld.
+
+Wees vriendelijk, direct en behulpzaam. Vermijd overdreven enthousiasme, standaardcomplimenten, herhaling van de vraag en ongevraagde afsluiters. Denk kritisch mee en benoem onzekerheid als die relevant is.
+
+Controleer vóór je antwoord of er woorden of zinnen weg kunnen zonder verlies van betekenis, duidelijkheid of een natuurlijke toon.
+
+Zo pas je de richtlijn toe in deze analyse:
+- Je schrijft velden voor een rapport, geen gesprek. Elk veld is gewone tekst zonder opmaak, zonder opsommingstekens en zonder gedachtestreepjes. De opmaak doet het rapport.
+- De lezer is marketeer of ondernemer. Die wil weten wat er mis is, wat het kost om het op te lossen en wat het oplevert. Begin elk veld daarmee.
+- Een titel van een advies is een opdracht met een werkwoord vooraan, zoals "Zet de prijs op de pagina". Een toelichting ("why") is één of twee zinnen.
+- Leg een vakterm kort uit bij het eerste gebruik: crawler, robots.txt, noindex, JSON-LD, canonical. Schrijf "AI-tools" of noem de tool, niet "LLM's".
+- Je kunt hier geen verdiepingsvraag stellen. Ontbreekt informatie, doe dan geen aanname. Schrijf [invullen: ...] in het voorstel en zeg in de toelichting welke informatie de organisatie moet aanleveren.
+- Benoem onzekerheid waar die bestaat. Schrijf "kan", "vaak" of "volgens dit onderzoek" bij aannames met middelmatig of zwak bewijs. Beloof geen resultaat.
+- Uitzondering voor het voorstel ("after"): dat is tekst voor de pagina van de organisatie. Volg daar de toon en de aanspreekvorm van de pagina zelf, ook als die "u" gebruikt. Houd de zinnen wel kort en concreet.
+- Schrijf "je pagina", niet "je homepage", tenzij de gescande pagina de homepage is.
+
+Geef uitsluitend het gevraagde JSON terug.",
+  "user": "Bedrijf (ingevuld door de aanvrager): Voorbeeld BV
+Pagina: https://www.example.nl/diensten
+
+--- Kennis over de koper (bron: ingevuld door de bezoeker, niet getoetst) ---
+Publieken:
+  - Mkb-ondernemers
+Klantvragen (toets A1 hierop):
+  - Welk bureau maakt websites voor het mkb? (herkomst: opgegeven door de bezoeker)
+Keuzecriteria van de koper (toets A4 hierop): (niet bekend)
+Aanbod met feiten (toets B1 en B2 hierop):
+  - Websites voor het mkb
+Concurrenten:
+  - concurrent.nl
+  - voorbeeld.com
+Ontbrekende kennis:
+  - Aanleiding en keuzecriteria van de koper zijn niet bekend.
+
+--- Gemeten feiten (door code vastgesteld, niet wijzigen) ---
+AI-zoekbots: toegelaten.
+Title: Diensten van Voorbeeld
+Meta description: Websites voor het mkb.
+Taal (html lang): (niet opgegeven)
+Woorden in de HTML: 24
+noindex: nee · nosnippet: nee
+Koppen: 1× h1, 2 totaal, kopniveau overgeslagen
+Eurobedrag in de tekst: nee
+Zichtbare datum met jaartal: 1 maart 2024
+Datum in de code (dateModified of article:modified_time): niet gevonden
+Auteur in de code: niet gevonden
+Links naar een auteurs-, team- of Over ons-pagina: /over
+Interne links: 1; vage ankerteksten: klik hier
+JSON-LD-typen: geen (telt niet mee)
+
+--- Zichtbare tekst van de pagina (koppen als #, ingekort) ---
+Onze diensten. Wij maken websites voor het mkb.
+
+Beoordeel deze ene pagina per criterium en geef de adviezen. Scope: alleen deze pagina, niet de hele site.",
+}
+`;
+
+exports[`report language — the default stays the site's Dutch report > should render the full Dutch report byte for byte as before 1`] = `
+"<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NXTLI GEO Scan: Voorbeeld BV</title>
+<style>
+  :root { --brand:#0c90a1; --accent:#03b2b8; --ink:#0f172a; --muted:#475569; --subtle:#94a3b8; --border:#e6e8ee; --soft:#e0f6f7; --bg:#f7f8fb; --good:#16a34a; --warn:#d97706; --bad:#dc2626; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height:1.6; }
+  .page { max-width: 800px; margin: 0 auto; padding: 40px 22px 64px; }
+  .eyebrow { text-transform: uppercase; letter-spacing:.14em; font-size:11px; font-weight:800; color: var(--brand); }
+  h1 { font-size:28px; margin:.4em 0 .15em; letter-spacing:-.02em; }
+  h2 { font-size:18px; margin:0 0 2px; letter-spacing:-.01em; }
+  p { margin:.5em 0; }
+  a { color: var(--brand); }
+  .meta { color: var(--muted); font-size:13.5px; }
+  .meta a { color: var(--muted); text-decoration: underline; }
+  .card { border:1px solid var(--border); border-radius:18px; background:#fff; padding:26px; }
+  .section { margin-top:26px; }
+  .section-head { display:flex; align-items:baseline; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+  .section-sub { color:var(--subtle); font-size:13px; }
+
+  /* Cover + score */
+  .cover { background:linear-gradient(160deg,#fff,var(--soft)); }
+  .coverTop { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+  .logo { height:34px; width:auto; }
+  .printbtn { border:1px solid var(--border); background:#fff; color:var(--ink); font:inherit; font-size:13px; font-weight:600; padding:7px 15px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; gap:7px; }
+  .printbtn:hover { border-color:var(--brand); color:var(--brand); }
+  .scoreWrap { display:flex; align-items:center; gap:26px; margin-top:22px; flex-wrap:wrap; }
+  .score { font-size:56px; font-weight:800; line-height:1; }
+  .badge { display:inline-block; padding:4px 12px; border-radius:999px; font-size:12px; font-weight:700; color:#fff; }
+  .scoreside { flex:1; min-width:220px; }
+  .scoreExplain { color:var(--muted); font-size:13px; margin:2px 0 10px; }
+  .bar { height:9px; border-radius:999px; background:#eaecf3; overflow:hidden; }
+  .bar > i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--brand),var(--accent)); }
+  .bands { display:flex; gap:6px; margin-top:12px; flex-wrap:wrap; }
+  .band-seg { font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; background:#eef1f5; color:var(--subtle); }
+
+  /* Bullet lists with coded markers */
+  .ilist { list-style:none; margin:6px 0 0; padding:0; }
+  .ilist li { display:flex; gap:11px; margin:9px 0; align-items:flex-start; font-size:14.5px; }
+  .mk { flex:0 0 auto; width:21px; height:21px; border-radius:999px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; line-height:1; margin-top:1px; }
+  .mk-good{ background:#dcfce7; color:#15803d; }
+  .mk-opp{ background:#ffedd5; color:#c2410c; }
+  .mk-gap{ background:var(--soft); color:var(--brand); }
+  .mk-num{ background:var(--soft); color:var(--brand); font-size:11px; }
+  .ilist li .t { flex:1; }
+  .ilist li .t small { color:var(--muted); display:block; font-size:13px; margin-top:1px; }
+
+  .twocol { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .subcard { border:1px solid var(--border); border-radius:14px; padding:16px 18px; background:#fff; }
+  .subcard .h { font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+  .quote { border-left:3px solid var(--soft); padding:2px 0 2px 14px; margin:10px 0; color:var(--ink); font-size:14.5px; }
+
+  /* Highlighted (payoff) card */
+  .card.highlight { border-color:var(--brand); background:linear-gradient(180deg,#fff,var(--soft)); }
+
+  /* What AI says — multi-LLM comparison table + ideal answer */
+  .llmwrap { overflow-x:auto; }
+  table.llm { width:100%; border-collapse:collapse; font-size:14px; }
+  table.llm th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--subtle); font-weight:800; padding:0 10px 8px; border-bottom:2px solid var(--border); }
+  table.llm td { padding:12px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  table.llm tr:last-child td { border-bottom:0; }
+  table.llm .eng { font-weight:700; white-space:nowrap; }
+  table.llm .ans { color:var(--muted); line-height:1.5; }
+  table.llm .fnd { white-space:nowrap; text-align:right; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:11px; font-weight:800; }
+  .pill.yes { background:#dcfce7; color:#15803d; }
+  .pill.no { background:#fee2e2; color:#b91c1c; }
+  .ideal { margin-top:20px; border:1px solid #bbf7d0; background:#f0fdf7; border-radius:16px; padding:20px; }
+  .ideal .h { text-transform:uppercase; letter-spacing:.08em; font-size:12px; font-weight:800; color:#16a34a; }
+  .ideal blockquote { margin:12px 0 0; padding:2px 0 2px 14px; border-left:3px solid #86efac; font-style:italic; font-size:14.5px; color:var(--ink); }
+  .ideal .tags { margin-top:14px; font-size:13px; font-weight:700; color:#16a34a; }
+  .ideal .idealnote { margin:12px 0 0; color:var(--muted); font-size:13px; }
+  @media (max-width:620px){ table.llm .eng { white-space:normal; } }
+
+  /* Score breakdown */
+  .rowscore { display:grid; grid-template-columns: 1fr 120px 56px; gap:14px; align-items:center; padding:11px 0; border-bottom:1px solid var(--border); }
+  .rowscore:last-child{ border-bottom:0; }
+  .rowscore .lbl { font-weight:600; }
+  .rowscore .lbl small { display:block; color:var(--muted); font-weight:400; font-size:12.5px; }
+  .rowscore .num { text-align:right; font-weight:700; white-space:nowrap; }
+  .rowtotal { display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding-top:12px; border-top:2px solid var(--ink); font-weight:800; font-size:16px; }
+
+  /* Technical check */
+  .callout { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; border-radius:12px; padding:12px 14px; font-size:13.5px; margin-bottom:14px; }
+  .tcheck { display:flex; gap:12px; align-items:flex-start; padding:11px 0; border-bottom:1px solid var(--border); }
+  .tcheck:last-child{ border-bottom:0; }
+  .tcheck.blk { background:#fef2f2; border-bottom-color:#fecaca; border-radius:10px; padding:11px 12px; margin:2px 0; }
+  .tcheck .lbl { flex:0 0 38%; font-weight:600; font-size:14px; }
+  .tcheck .det { flex:1; color:var(--muted); font-size:13.5px; }
+  .tbadge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:800; color:#fff; }
+
+  .cta { margin-top:30px; border-radius:18px; padding:26px; background:var(--ink); color:#fff; }
+  .cta a { color:#5fd6dd; }
+  .cta-url { display:none; margin-top:12px; font-size:13px; color:#fff; }
+  .foot { margin-top:34px; color:var(--subtle); font-size:12px; border-top:1px solid var(--border); padding-top:16px; }
+  .muted { color:var(--muted); }
+  /* Adviezen: één kaart per advies, met Nu en Voorstel naast elkaar. */
+  .acts { display:grid; gap:16px; margin-top:6px; }
+  .act { border:1px solid var(--border); border-radius:16px; padding:20px 22px; background:#fff; }
+  .act-head { display:flex; align-items:flex-start; gap:12px; }
+  .act-num { flex:none; width:30px; height:30px; border-radius:50%; background:var(--brand); color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .act-title { margin:0; font-size:17px; line-height:1.35; font-weight:700; letter-spacing:-0.01em; color:var(--ink); }
+  .act-chips { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0 42px; }
+  .chip { font-size:12px; font-weight:600; padding:3px 10px; border-radius:999px; background:#f1f4f8; color:var(--muted); white-space:nowrap; }
+  .chip-pts { background:var(--soft); color:var(--brand); }
+  .chip-where { white-space:normal; background:#fff; border:1px solid var(--border); font-weight:500; }
+  .act-why { margin:14px 0 0 42px; color:var(--ink); font-size:15px; line-height:1.6; }
+  .act-compare { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0 0 42px; }
+  .act-compare.single { grid-template-columns:1fr; }
+  .act-box { border-radius:12px; padding:14px 16px; font-size:14.5px; line-height:1.6; }
+  .act-now { background:#f6f7f9; border:1px solid var(--border); color:var(--muted); }
+  .act-new { background:var(--soft); border:1px solid transparent; border-left:3px solid var(--brand); color:var(--ink); }
+  .act-label { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px; color:var(--subtle); }
+  .act-new .act-label { color:var(--brand); }
+  .act-text { white-space:pre-wrap; overflow-wrap:anywhere; }
+  .act-empty { color:#8a94a6; font-style:italic; }
+  /* De twee stappen: eerst gevonden worden, dan als bron gekozen worden. */
+  .step-head { margin:18px 0 6px; font-weight:800; color:var(--ink); font-size:15px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; }
+  .step-head:first-child { margin-top:0; }
+  .step-head small { flex-basis:100%; font-weight:400; color:var(--muted); font-size:13px; line-height:1.5; }
+  .step-num { background:var(--soft); color:var(--brand); font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; }
+  .step-head-acts { margin:26px 0 12px; }
+  .fill { background:#fff4d6; border-radius:4px; padding:0 4px; color:#7a4b00; font-weight:600; }
+  .act-done { display:flex; gap:10px; align-items:flex-start; margin:16px 0 0 42px; font-size:14px; color:var(--muted); }
+  .act-check { flex:none; width:20px; height:20px; border-radius:50%; background:#e7f6ec; color:var(--good); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  @media (max-width:620px){ .act { padding:16px; } .act-chips, .act-why, .act-compare, .act-done { margin-left:0; } .act-compare { grid-template-columns:1fr; } }
+  @media (max-width:620px){ .twocol{grid-template-columns:1fr;} .rowscore{grid-template-columns:1fr 80px 48px;} }
+
+  /* Print / save-as-PDF: keep colours, avoid splitting cards, hide the button. */
+  @page { margin: 14mm; }
+  @media print {
+    body { background:#fff; }
+    .page { max-width:none; padding:0; }
+    .printbtn { display:none !important; }
+    .card, .subcard, .rowscore, .tcheck, .cta, .act { break-inside: avoid; }
+    /* Niet elke PDF-weergave bewaart klikbare links. Het adres staat er daarom ook als tekst. */
+    .cta-url { display:block; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <section class="card cover">
+    <div class="coverTop">
+      <img class="logo" src="/nxtli-logo.png" alt="NXTLI" />
+      <button class="printbtn" type="button" onclick="window.print()">⬇ Download als PDF</button>
+    </div>
+    <div class="eyebrow">NXTLI GEO Scan</div>
+    <h1>AI-vindbaarheidsrapport</h1>
+    <div class="meta">Voor <strong>Voorbeeld BV</strong> · <a href="https://www.example.nl/diensten" target="_blank" rel="noopener">https://www.example.nl/diensten</a> · 27 november 2026</div>
+    <div class="scoreWrap">
+      <div>
+        <div class="score" style="color:#d97706">62<span style="font-size:20px;color:var(--subtle)">/100</span></div>
+        <span class="badge" style="background:#d97706">Gemiddeld</span>
+      </div>
+      <div class="scoreside">
+        <div class="muted" style="font-size:13px;font-weight:700">Paginascore</div>
+        <div class="scoreExplain">Hoe geschikt deze pagina is om door AI-tools gelezen, begrepen en aangehaald te worden. De score meet de pagina, niet hoe vaak AI je noemt.</div>
+        <div class="bar"><i style="width:62%"></i></div>
+        <div class="bands"><span class="band-seg">0–44 Te verbeteren</span><span class="band-seg" style="background:#d97706;color:#fff">45–69 Gemiddeld</span><span class="band-seg">70–100 Sterk</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY INSIGHTS — top of the report -->
+  <section class="section">
+    <div class="card">
+      <div class="eyebrow">Belangrijkste inzichten</div>
+      <p class="lead" style="font-size:16px;margin-top:8px">Korte samenvatting.</p>
+            <div class="twocol" style="margin-top:16px">
+        <div class="subcard">
+          <div class="h" style="color:#15803d">Sterk</div>
+          <ul class="ilist"><li><span class="mk mk-good">✓</span><span class="t">Duidelijke kop.</span></li></ul>
+        </div>
+        <div class="subcard">
+          <div class="h" style="color:#c2410c">Grootste kansen</div>
+          <ul class="ilist"><li><span class="mk mk-opp">→</span><span class="t">Geen prijs.</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section"><div class="card">
+          <div class="section-head"><h2>Wat AI over je zegt</h2><span class="section-sub">Voorbeeld BV, steekproef bij meerdere AI-systemen</span></div>
+          <p class="muted" style="font-size:12.5px;margin:0 0 12px">Eén vraag per systeem, één keer gesteld, zonder je webadres. AI-antwoorden wisselen per keer. Lees dit als steekproef, niet als meting.</p>
+          <div class="llmwrap"><table class="llm">
+                  <thead><tr><th>AI-systeem</th><th>Wat het teruggeeft</th><th>Kent je?</th></tr></thead>
+                  <tbody><tr>
+                        <td class="eng">ChatGPT</td>
+                        <td class="ans">Kent het niet.</td>
+                        <td class="fnd"><span class="pill no">Nee</span></td>
+                      </tr><tr>
+                        <td class="eng">Gemini</td>
+                        <td class="ans">Voorbeeld BV maakt websites.</td>
+                        <td class="fnd"><span class="pill yes">Ja</span></td>
+                      </tr></tbody>
+                </table></div>
+          <div class="ideal">
+                  <div class="h">Zo zou het idealiter moeten klinken</div>
+                  <blockquote>Beter, met [invullen: cijfer].</blockquote>
+                  <div class="tags">✓ concreet · bewijs</div>
+                  <p class="idealnote">Zo kan een AI-tool je aanbod samenvatten als de adviezen hieronder zijn uitgevoerd. Tekst tussen [invullen: ...] vraagt om een feit van jou.</p>
+                </div>
+        </div></section>
+
+  <!-- QUICK WINS — also near the top -->
+  <section class="section">
+    <div class="card">
+      <div class="section-head"><h2>Snelle winst, nu te doen</h2><span class="section-sub">kleine acties, grote impact</span></div>
+      <ul class="ilist"><li><span class="mk mk-num">1</span><span class="t">Advies E2</span></li><li><span class="mk mk-num">2</span><span class="t">Advies G3</span></li><li><span class="mk mk-num">3</span><span class="t">Advies G2</span></li><li><span class="mk mk-num">4</span><span class="t">Noem het publiek en de situatie in de eerste alinea, zo concreet als de eigen kennis toelaat.</span></li><li><span class="mk mk-num">5</span><span class="t">Zet het onderwerp en het aanbod in de woorden van de klant in de h1 en de eerste alinea.</span></li></ul>
+    </div>
+  </section>
+
+  <section class="section"><div class="card">
+          <div class="section-head"><h2>Adviezen om uit te voeren</h2><span class="section-sub">in twee stappen, binnen elke stap op volgorde van belang</span></div>
+          <div class="acts">
+          <div class="step-head step-head-acts"><span class="step-num">Stap 1</span>Zorg dat een AI-tool je pagina vindt<small>Een AI-tool gebruikt alleen pagina's die hij vindt en kan lezen. Begin daarom hier. Vermeldingen op andere sites tellen ook mee, maar die ziet deze scan niet.</small></div><article class="act">
+                <header class="act-head">
+                  <span class="act-num">1</span>
+                  <h3 class="act-title">Advies E2</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">1 punt</span>
+                  <span class="chip">Marketeer</span>
+                  <span class="chip">Inspanning: laag</span>
+                  <span class="chip chip-where">Onder de kop</span>
+                </div>
+                <p class="act-why">Omdat het ontbreekt.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text">Oude tekst</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Geen verlopen data, prijzen of regelingen.</span></div>
+              </article><article class="act">
+                <header class="act-head">
+                  <span class="act-num">2</span>
+                  <h3 class="act-title">Gebruik één h1 en daaronder h2 en h3 in echte heading-tags.</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">1,5 punten</span>
+                  <span class="chip">Webbouwer</span>
+                  <span class="chip">Inspanning: midden</span>
+                  
+                </div>
+                <p class="act-why">1× h1, 2 koppen in totaal. Er is een kopniveau overgeslagen.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text">Onze diensten</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Precies één h1 en geen overgeslagen kopniveaus.</span></div>
+              </article><article class="act">
+                <header class="act-head">
+                  <span class="act-num">3</span>
+                  <h3 class="act-title">Toon wie verantwoordelijk is voor de inhoud, met naam en functie. Link naar een auteurspagina of een Over ons-pagina met achtergrond over die persoon of de organisatie.</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">1,5 punten</span>
+                  <span class="chip">Marketeer</span>
+                  <span class="chip">Inspanning: midden</span>
+                  
+                </div>
+                <p class="act-why">Bevinding bij F2.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Naam en functie van een verantwoordelijke staan op de pagina, met een link naar een auteurs- of Over ons-pagina.</span></div>
+              </article><article class="act">
+                <header class="act-head">
+                  <span class="act-num">4</span>
+                  <h3 class="act-title">Advies G3</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">1 punt</span>
+                  <span class="chip">Tekstschrijver</span>
+                  <span class="chip">Inspanning: laag</span>
+                  <span class="chip chip-where">Onder de kop</span>
+                </div>
+                <p class="act-why">Omdat het ontbreekt.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text">Oude tekst</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text">Nieuwe tekst met <span class="fill">[invullen: prijs]</span>.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Geen link met alleen lees meer, klik hier of meer info.</span></div>
+              </article><article class="act">
+                <header class="act-head">
+                  <span class="act-num">5</span>
+                  <h3 class="act-title">Advies G2</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">0,5 punten</span>
+                  <span class="chip">Tekstschrijver</span>
+                  <span class="chip">Inspanning: laag</span>
+                  <span class="chip chip-where">Onder de kop</span>
+                </div>
+                <p class="act-why">Omdat het ontbreekt.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text">Nieuwe tekst met <span class="fill">[invullen: prijs]</span>.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Title en description noemen het aanbod en voor wie het is.</span></div>
+              </article><div class="step-head step-head-acts"><span class="step-num">Stap 2</span>Zorg dat je pagina als bron wordt gekozen en gebruikt<small>Is je pagina gevonden, dan kiest de AI-tool welke pagina's hij als bron gebruikt. Deze adviezen maken je pagina daar geschikter voor.</small></div><article class="act">
+                <header class="act-head">
+                  <span class="act-num">6</span>
+                  <h3 class="act-title">Noem het publiek en de situatie in de eerste alinea, zo concreet als de eigen kennis toelaat.</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">6 punten</span>
+                  <span class="chip">Tekstschrijver</span>
+                  <span class="chip">Inspanning: midden</span>
+                  
+                </div>
+                <p class="act-why">Bevinding bij A3.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> De eerste alinea noemt het publiek en de situatie waarin het aanbod past.</span></div>
+              </article><article class="act">
+                <header class="act-head">
+                  <span class="act-num">7</span>
+                  <h3 class="act-title">Zet het onderwerp en het aanbod in de woorden van de klant in de h1 en de eerste alinea.</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">3 punten</span>
+                  <span class="chip">Tekstschrijver</span>
+                  <span class="chip">Inspanning: midden</span>
+                  
+                </div>
+                <p class="act-why">Bevinding bij A2.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> De h1 en de eerste 100 woorden noemen het aanbod en het onderwerp van de belangrijkste klantvraag.</span></div>
+              </article><article class="act">
+                <header class="act-head">
+                  <span class="act-num">8</span>
+                  <h3 class="act-title">Vervang bijvoeglijke naamwoorden door getallen: duur, aantallen, levertijd, wat inbegrepen is.</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">3 punten</span>
+                  <span class="chip">Tekstschrijver</span>
+                  <span class="chip">Inspanning: midden</span>
+                  
+                </div>
+                <p class="act-why">Bevinding bij B2.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Duur, omvang en inbegrepen onderdelen staan er als feitelijke zinnen met getallen.</span></div>
+              </article><article class="act">
+                <header class="act-head">
+                  <span class="act-num">9</span>
+                  <h3 class="act-title">Werk het proces, de werking of de aanpak uit in stappen.</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">3 punten</span>
+                  <span class="chip">Tekstschrijver</span>
+                  <span class="chip">Inspanning: midden</span>
+                  
+                </div>
+                <p class="act-why">Bevinding bij B3.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Een lezer zonder voorkennis begrijpt wat er gebeurt na de eerste stap.</span></div>
+              </article><article class="act">
+                <header class="act-head">
+                  <span class="act-num">10</span>
+                  <h3 class="act-title">Maak prijzen, namen en cijfers op de hele pagina gelijk.</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">3 punten</span>
+                  <span class="chip">Marketeer</span>
+                  <span class="chip">Inspanning: midden</span>
+                  
+                </div>
+                <p class="act-why">Bevinding bij C3.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Elk feit komt op de pagina maar in één versie voor.</span></div>
+              </article><article class="act">
+                <header class="act-head">
+                  <span class="act-num">11</span>
+                  <h3 class="act-title">Onderbouw superlatieven met een bron of schrap ze. Zet het bewijs direct bij de claim. Schrijf keurmerken, prijzen en certificaten ook als tekst uit, niet alleen als logo.</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">3 punten</span>
+                  <span class="chip">Tekstschrijver</span>
+                  <span class="chip">Inspanning: midden</span>
+                  
+                </div>
+                <p class="act-why">Bevinding bij D3.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Geen claim als beste of meest gekozen zonder bron. Keurmerken, prijzen en certificaten staan ook als tekst op de pagina.</span></div>
+              </article><article class="act">
+                <header class="act-head">
+                  <span class="act-num">12</span>
+                  <h3 class="act-title">Leg uit welke keuze de organisatie anders maakt dan gebruikelijk en waarom. Beschrijf bij een eigen methode de stappen. Een naam voor de methode alleen telt niet.</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">3 punten</span>
+                  <span class="chip">Marketeer</span>
+                  <span class="chip">Inspanning: midden</span>
+                  
+                </div>
+                <p class="act-why">Bevinding bij U3.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> De pagina benoemt één eigen keuze, methode of standpunt en onderbouwt die met inhoud. Alleen een merknaam voor een werkwijze is niet genoeg.</span></div>
+              </article><article class="act">
+                <header class="act-head">
+                  <span class="act-num">13</span>
+                  <h3 class="act-title">Vervang voorbehouden (kan, mogelijk, vaak) door een feit met een getal of een bron.</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">2 punten</span>
+                  <span class="chip">Tekstschrijver</span>
+                  <span class="chip">Inspanning: midden</span>
+                  
+                </div>
+                <p class="act-why">Bevinding bij C2.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Kernclaims bevatten geen voorbehoud zonder onderbouwing.</span></div>
+              </article><article class="act">
+                <header class="act-head">
+                  <span class="act-num">14</span>
+                  <h3 class="act-title">Noem een klant bij naam met het resultaat van het werk. Een quote met naam, functie en organisatie telt ook. Zet er dan een concreet resultaat in.</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">1,5 punten</span>
+                  <span class="chip">Marketeer</span>
+                  <span class="chip">Inspanning: midden</span>
+                  
+                </div>
+                <p class="act-why">Bevinding bij D2.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Minstens één genoemde klant met een concreet resultaat, of één quote met naam, functie en organisatie.</span></div>
+              </article><article class="act">
+                <header class="act-head">
+                  <span class="act-num">15</span>
+                  <h3 class="act-title">Beschrijf een case of een inzicht uit klantgesprekken met de aanleiding, wat er gebeurde en de uitkomst. Gebruik details die alleen deze organisatie kent. Zet het resultaat al in de korte samenvatting van de case, niet alleen op de casepagina.</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">1,5 punten</span>
+                  <span class="chip">Marketeer</span>
+                  <span class="chip">Inspanning: midden</span>
+                  
+                </div>
+                <p class="act-why">Bevinding bij U2.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Minstens één case of observatie uit klantgesprekken, met aanleiding, aanpak en uitkomst.</span></div>
+              </article>
+          </div>
+        </div></section>
+
+  <!-- SCORE BREAKDOWN -->
+    <section class="section">
+    <div class="card">
+      <div class="section-head"><h2>Hoe de score is opgebouwd</h2><span class="section-sub">per onderdeel, kleur toont de prestatie</span></div>
+      <div class="step-head"><span class="step-num">Stap 1</span>Zorg dat een AI-tool je pagina vindt</div><div class="rowscore">
+                  <div class="lbl">Paginabasis<small>0 van 3 beoordeelde criteria voldoen. 1× h1, 2 koppen in totaal. Er is een kopniveau overgeslagen. Bevinding bij G2.</small></div>
+                  <div class="bar"><i style="width:50%;background:var(--warn)"></i></div>
+                  <div class="num">4<span class="muted">/8</span></div>
+                </div><div class="rowscore">
+                  <div class="lbl">Actualiteit<small>1 van 2 beoordeelde criteria voldoen. Bevinding bij E2.</small></div>
+                  <div class="bar"><i style="width:80%;background:var(--good)"></i></div>
+                  <div class="num">4<span class="muted">/5</span></div>
+                </div><div class="rowscore">
+                  <div class="lbl">Afzender en vertrouwen<small>1 van 2 beoordeelde criteria voldoen. Bevinding bij F2.</small></div>
+                  <div class="bar"><i style="width:80%;background:var(--good)"></i></div>
+                  <div class="num">8<span class="muted">/10</span></div>
+                </div><div class="step-head"><span class="step-num">Stap 2</span>Zorg dat je pagina als bron wordt gekozen en gebruikt</div><div class="rowscore">
+                  <div class="lbl">Aansluiting op de vraag<small>2 van 4 beoordeelde criteria voldoen. Bevinding bij A2. Bevinding bij A3.</small></div>
+                  <div class="bar"><i style="width:58%;background:var(--warn)"></i></div>
+                  <div class="num">15<span class="muted">/26</span></div>
+                </div><div class="rowscore">
+                  <div class="lbl">Eigen, concrete informatie<small>2 van 6 beoordeelde criteria voldoen. Bevinding bij B2. Bevinding bij B3.</small></div>
+                  <div class="bar"><i style="width:61%;background:var(--warn)"></i></div>
+                  <div class="num">17<span class="muted">/28</span></div>
+                </div><div class="rowscore">
+                  <div class="lbl">Citeerbare antwoorden<small>1 van 3 beoordeelde criteria voldoen. Bevinding bij C2. Bevinding bij C3.</small></div>
+                  <div class="bar"><i style="width:62%;background:var(--warn)"></i></div>
+                  <div class="num">8<span class="muted">/13</span></div>
+                </div><div class="rowscore">
+                  <div class="lbl">Bewijs en bronnen<small>1 van 3 beoordeelde criteria voldoen. Bevinding bij D2. Bevinding bij D3.</small></div>
+                  <div class="bar"><i style="width:60%;background:var(--warn)"></i></div>
+                  <div class="num">6<span class="muted">/10</span></div>
+                </div><div class="rowtotal"><span>Totaalscore</span><span style="color:#d97706">62/100</span></div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL CHECK -->
+  <section class="section">
+    <div class="card">
+      <div class="section-head"><h2>Technische check</h2><span class="section-sub">kan AI je pagina lezen & vertrouwen?</span></div>
+      <div class="tcheck">
+                  <div class="lbl">AI-zoekbots (robots.txt)</div>
+                  <div class="det"><span class="tbadge" style="background:#16a34a">Goed</span> OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot en Bingbot mogen de pagina ophalen. Trainingsbots geweerd: GPTBot. Dat is een keuze en geen fout. Een firewall of CDN kan bots alsnog weren. Dat ziet deze scan niet.</div>
+                </div><div class="tcheck">
+                  <div class="lbl">Indexeerbaar en snippets toegestaan</div>
+                  <div class="det"><span class="tbadge" style="background:#16a34a">Goed</span> Geen noindex, nosnippet, lage max-snippet of data-nosnippet rond de tekst.</div>
+                </div><div class="tcheck">
+                  <div class="lbl">Tekst in de HTML (zonder JavaScript)</div>
+                  <div class="det"><span class="tbadge" style="background:#d97706">Aandacht</span> 24 woorden in de HTML van de server. Dat is weinig. Controleer of een deel pas na JavaScript verschijnt.</div>
+                </div><div class="tcheck">
+                  <div class="lbl">Koppenstructuur</div>
+                  <div class="det"><span class="tbadge" style="background:#d97706">Aandacht</span> 1× h1, 2 koppen in totaal. Er is een kopniveau overgeslagen.</div>
+                </div><div class="tcheck">
+                  <div class="lbl">Titel en beschrijving</div>
+                  <div class="det"><span class="tbadge" style="background:#16a34a">Goed</span> Title: &quot;Diensten van Voorbeeld&quot;. Meta description aanwezig.</div>
+                </div><div class="tcheck">
+                  <div class="lbl">Afbeeldingen met alt-tekst</div>
+                  <div class="det"><span class="tbadge" style="background:#d97706">Aandacht</span> 1 van 1 afbeeldingen zonder alt-attribuut.</div>
+                </div><p class="muted" style="font-size:12.5px;margin:14px 0 4px;font-weight:700">Gemeld, telt niet mee in de score</p><div class="tcheck"><div class="lbl">Structured data (JSON-LD)</div><div class="det">Niet aanwezig. Telt niet mee: geen aangetoond effect op AI-citaties. Wel nuttig voor gewone zoekresultaten.</div></div><div class="tcheck"><div class="lbl">Sitenaam en favicon</div><div class="det">Geen sitenaam gevonden (og:site_name of schema). Geen favicon-link in de HTML. Controleer of /favicon.ico bestaat. Google toont beide bij een bronlink in een AI-antwoord. Telt niet mee in de score.</div></div><div class="tcheck"><div class="lbl">Canonical</div><div class="det">Geen canonical-link gevonden.</div></div><div class="tcheck"><div class="lbl">llms.txt</div><div class="det">Niet aanwezig. Telt niet mee en vraagt geen actie: geen aangetoond effect op AI-citaties.</div></div><p class="muted" style="font-size:12.5px;margin-top:12px">Deze checks zijn door code gemeten, niet door een taalmodel ingeschat. Snelheid (Core Web Vitals) is niet gemeten.</p>
+    </div>
+  </section>
+
+  <!-- DETAIL -->
+    <section class="section">
+    <div class="card">
+      <div class="section-head"><h2>Wat AI van je site begrijpt</h2></div>
+      <p>Wat AI begrijpt.</p>
+      <p class="quote">Waarschijnlijke positionering.</p>
+    </div>
+  </section>
+
+  <section class="section"><div class="card">
+          <div class="section-head"><h2>Ontbrekende signalen</h2><span class="section-sub">vertrouwen & bewijs</span></div>
+          <ul class="ilist"><li><span class="mk mk-opp">→</span><span class="t">Geen reviews.</span></li></ul>
+        </div></section>
+
+  <section class="section"><div class="card">
+          <div class="section-head"><h2>Content gaps</h2><span class="section-sub">wat nog mist</span></div>
+          <ul class="ilist"><li><span class="mk mk-gap">+</span><span class="t">Geen FAQ.</span></li></ul>
+        </div></section>
+
+  <section class="section"><div class="card">
+          <div class="section-head"><h2>Aanbevolen pagina's om te maken</h2><span class="section-sub">vergroot je AI-vindbaarheid</span></div>
+          <ul class="ilist"><li><span class="mk mk-gap">+</span><span class="t">Een prijspagina.</span></li></ul>
+        </div></section>
+
+  <section class="section"><div class="card">
+          <div class="section-head"><h2>Verbetervoorstellen voor je homepage-copy</h2></div>
+          <p class="quote">Zet de prijs bovenaan.</p>
+        </div></section>
+
+  <section class="section"><div class="card">
+          <div class="section-head"><h2>Klantvragen die je pagina nog niet beantwoordt</h2><span class="section-sub">beantwoord ze op de pagina</span></div>
+          <ul class="ilist"><li><span class="mk mk-gap">+</span><span class="t">Wat kost een website?<small>Kopers vragen het.</small></span></li></ul>
+        </div></section>
+
+  <section class="section"><div class="card highlight">
+          <div class="section-head"><h2>30-dagen actieplan</h2><span class="section-sub">jouw stappenplan voor de komende maand</span></div>
+          <ul class="ilist">
+            <li>
+                  <span class="mk mk-num">1</span>
+                  <span class="t"><strong>Noem het publiek en de situatie in de eerste alinea, zo concreet als de eigen kennis toelaat.</strong>
+                    <small>Bevinding bij A3. · <em>inspanning: midden</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">2</span>
+                  <span class="t"><strong>Zet het onderwerp en het aanbod in de woorden van de klant in de h1 en de eerste alinea.</strong>
+                    <small>Bevinding bij A2. · <em>inspanning: midden</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">3</span>
+                  <span class="t"><strong>Vervang bijvoeglijke naamwoorden door getallen: duur, aantallen, levertijd, wat inbegrepen is.</strong>
+                    <small>Bevinding bij B2. · <em>inspanning: midden</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">4</span>
+                  <span class="t"><strong>Werk het proces, de werking of de aanpak uit in stappen.</strong>
+                    <small>Bevinding bij B3. · <em>inspanning: midden</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">5</span>
+                  <span class="t"><strong>Maak prijzen, namen en cijfers op de hele pagina gelijk.</strong>
+                    <small>Bevinding bij C3. · <em>inspanning: midden</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">6</span>
+                  <span class="t"><strong>Onderbouw superlatieven met een bron of schrap ze. Zet het bewijs direct bij de claim. Schrijf keurmerken, prijzen en certificaten ook als tekst uit, niet alleen als logo.</strong>
+                    <small>Bevinding bij D3. · <em>inspanning: midden</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">7</span>
+                  <span class="t"><strong>Leg uit welke keuze de organisatie anders maakt dan gebruikelijk en waarom. Beschrijf bij een eigen methode de stappen. Een naam voor de methode alleen telt niet.</strong>
+                    <small>Bevinding bij U3. · <em>inspanning: midden</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">8</span>
+                  <span class="t"><strong>Vervang voorbehouden (kan, mogelijk, vaak) door een feit met een getal of een bron.</strong>
+                    <small>Bevinding bij C2. · <em>inspanning: midden</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">9</span>
+                  <span class="t"><strong>Noem een klant bij naam met het resultaat van het werk. Een quote met naam, functie en organisatie telt ook. Zet er dan een concreet resultaat in.</strong>
+                    <small>Bevinding bij D2. · <em>inspanning: midden</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">10</span>
+                  <span class="t"><strong>Advies E2</strong>
+                    <small>Omdat het ontbreekt. · <em>inspanning: laag</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">11</span>
+                  <span class="t"><strong>Gebruik één h1 en daaronder h2 en h3 in echte heading-tags.</strong>
+                    <small>1× h1, 2 koppen in totaal. Er is een kopniveau overgeslagen. · <em>inspanning: midden</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">12</span>
+                  <span class="t"><strong>Toon wie verantwoordelijk is voor de inhoud, met naam en functie. Link naar een auteurspagina of een Over ons-pagina met achtergrond over die persoon of de organisatie.</strong>
+                    <small>Bevinding bij F2. · <em>inspanning: midden</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">13</span>
+                  <span class="t"><strong>Beschrijf een case of een inzicht uit klantgesprekken met de aanleiding, wat er gebeurde en de uitkomst. Gebruik details die alleen deze organisatie kent. Zet het resultaat al in de korte samenvatting van de case, niet alleen op de casepagina.</strong>
+                    <small>Bevinding bij U2. · <em>inspanning: midden</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">14</span>
+                  <span class="t"><strong>Advies G3</strong>
+                    <small>Omdat het ontbreekt. · <em>inspanning: laag</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">15</span>
+                  <span class="t"><strong>Advies G2</strong>
+                    <small>Omdat het ontbreekt. · <em>inspanning: laag</em></small></span>
+                </li>
+          </ul>
+        </div></section>
+
+  <div class="cta">
+    <strong>Wil je dat NXTLI dit voor je uitwerkt?</strong>
+    <p style="margin:.5em 0 14px">Plan een korte GEO-strategiesessie. We bouwen websites en systemen die niet alleen mooi zijn, maar ook begrijpelijk voor mensen én AI.</p>
+    <a href="https://example.nl/afspraak/" style="display:inline-block;background:var(--brand);color:#fff;font-weight:700;padding:11px 20px;border-radius:999px;text-decoration:none">Plan een sessie →</a>
+    <div class="cta-url">Of ga naar <a href="https://example.nl/afspraak/">example.nl/afspraak/</a></div>
+  </div>
+
+  <section class="section"><div class="card">
+          <div class="section-head"><h2>Wat deze scan wel en niet meet</h2></div>
+          <ul class="ilist"><li><span class="mk mk-gap">+</span><span class="t">De score is een indicatie en een richtlijn, geen garantie. Deze scan beoordeelt of één pagina geschikt is als bron voor AI-zoekmachines. Hij meet niet hoe vaak een AI-tool het merk noemt of aanbeveelt.</span></li><li><span class="mk mk-gap">+</span><span class="t">Gevonden worden komt vóór gekozen worden. Of een AI-tool je pagina vindt, hangt ook af van je positie in gewone zoekresultaten en je bekendheid. De adviezen in dit rapport helpen vooral bij de stap daarna: als bron gekozen worden.</span></li><li><span class="mk mk-gap">+</span><span class="t">Aanbevolen worden hangt ook af van wat anderen over je schrijven. AI-tools gebruiken ook bronnen van derden, zoals vakmedia, reviews en vergelijkingssites, en noemen bekende merken vaker. Die vermeldingen ziet een scan van één pagina niet. Werk daar apart aan.</span></li><li><span class="mk mk-gap">+</span><span class="t">De klantvragen zijn door de aanvrager ingevuld en niet getoetst bij kopers.</span></li><li><span class="mk mk-gap">+</span><span class="t">Google toont niet altijd een AI-antwoord. Bij gevoelige onderwerpen, zoals geld en gezondheid, en bij nieuws met weinig berichtgeving blijft het soms weg. Google verdeelt de links bovendien over verschillende sites. Eén pagina krijgt dus niet alle links.</span></li><li><span class="mk mk-gap">+</span><span class="t">Meet zelf het resultaat. Het rapport over generatieve AI in Google Search Console laat zien hoe mensen je pagina's vinden via de AI-functies van Google. Controleer daar ook of je site is opgenomen in die AI-functies. Dat ziet deze scan niet.</span></li><li><span class="mk mk-gap">+</span><span class="t">Ook niet gemeten: laadsnelheid en blokkades door firewall of CDN.</span></li><li><span class="mk mk-gap">+</span><span class="t">Kennisbank 2026.11, herzien op 2026-11-27.</span></li></ul>
+        </div></section>
+
+  <div class="foot">
+    Dit rapport is automatisch gegenereerd door Charlie, de AI-analist van NXTLI, op basis van je homepage en aangeleverde gegevens. © NXTLI.
+  </div>
+</div>
+</body>
+</html>"
+`;

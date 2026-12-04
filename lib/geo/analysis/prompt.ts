@@ -1,6 +1,7 @@
 import type { BuyerContext, GeoAnalysisInput } from "../types";
 import { EVIDENCE, getEvidence, SCORECARD } from "../knowledge";
 import { CHARLIE_VOICE, VOICE_REPORT } from "../voice";
+import { buildFactLayer } from "../facts/checks";
 
 /**
  * Analyse-prompt. De criteria en de aannames komen uit de kennisbank
@@ -69,8 +70,11 @@ Geef voor ELK criterium met oordeel "niet" of "deels" een advies dat iemand vand
 - "after": altijd ingevuld. Jouw voorstel in B1-Nederlands, klaar om te plakken. Gebruik alleen feiten die op de pagina of in de aangeleverde kennis staan. Wat ontbreekt schrijf je als [invullen: ...]. Verzin nooit prijzen, cijfers, namen of klantcitaten.
 - "effort": laag (tekstwijziging), midden (nieuwe alinea of sectie), hoog (nieuwe pagina of techniek).
 Wijzig zo weinig mogelijk: een gerichte reparatie werkt beter dan een herschreven pagina.
+- Spreek de technische check niet tegen. Wat daar "goed" is (bijvoorbeeld de title en de description), krijgt geen advies om het te herschrijven of te vervangen.
+- Verwijs alleen naar tekst die op de pagina staat. Noem in "title", "why", "where" en "before" geen zinnen, woorden of koppen die niet in de zichtbare tekst staan. Ontbreekt iets, zeg dan wat er ontbreekt.
 
 Overige velden
+- offer_mismatch: vergelijk het aanbod dat de aanvrager invulde met wat de pagina aanbiedt. Gaat de pagina over iets anders (bijvoorbeeld een winkel waar een tijdschrift is ingevuld), schrijf dan één zin over wat de pagina wel aanbiedt. Klopt het, of is er geen aanbod ingevuld, laat het veld dan leeg.
 - short_summary: drie tot vier zinnen. Begin met de grootste belemmering. Zeg welke klantvraag de pagina het slechtst beantwoordt.
 - what_ai_understands / likely_ai_positioning: wat een AI-tool uit deze pagina kan opmaken over wie, wat en voor wie.
 - ai_answer_comparison: "current" = hoe een AI-tool het aanbod nu zou samenvatten op basis van deze pagina, met 3 tot 4 labels. "improved" = hoe dat klinkt na de adviezen, met alleen feiten van de pagina of [invullen: ...].
@@ -120,6 +124,7 @@ export function buildAnalysisPrompt(input: GeoAnalysisInput): string {
     lines.push(`Merk volgens de pagina zelf: ${site}. Beoordeel de pagina als pagina van dit merk en gebruik deze naam in je teksten.`);
   }
   lines.push(`Pagina: ${input.homepage_url}`);
+  lines.push(`Aanbod (ingevuld door de aanvrager, toets offer_mismatch hierop): ${input.offer_description?.trim() || "(niet ingevuld)"}`);
 
   lines.push("", `--- Kennis over de koper (bron: ${buyer.origin === "marketingbrein" ? "goedgekeurde kennis uit het Marketingbrein" : "ingevuld door de bezoeker, niet getoetst"}) ---`);
   if (buyer.positioning) lines.push(`Positionering: ${buyer.positioning}`);
@@ -155,6 +160,9 @@ export function buildAnalysisPrompt(input: GeoAnalysisInput): string {
     lines.push(`Interne links: ${f.links.internal}; vage ankerteksten: ${f.links.vagueAnchors.join(", ") || "geen"}`);
     lines.push(`JSON-LD-typen: ${f.jsonLd.types.join(", ") || "geen"} (telt niet mee)`);
   }
+
+  lines.push("", "--- Technische check (door code beoordeeld; geef geen advies dat dit tegenspreekt) ---");
+  for (const c of buildFactLayer(input).technical_checks) lines.push(`${c.label}: ${c.status}`);
 
   if (input.page_content) {
     lines.push("", "--- Zichtbare tekst van de pagina (koppen als #, ingekort) ---", input.page_content);

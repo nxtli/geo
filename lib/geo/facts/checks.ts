@@ -155,12 +155,12 @@ export function buildFactLayer(input: GeoAnalysisInput): FactLayer {
     const headingDetail = `${f.h1Count}× h1, ${f.headings.length} koppen in totaal.${f.skippedHeadingLevel ? " Er is een kopniveau overgeslagen." : ""}`;
     checks.push({ label: "Koppenstructuur", status: headingOk ? "goed" : "aandacht", detail: headingDetail });
     forced.push({ id: "G1", verdict: headingOk ? "voldoet" : f.h1Count === 1 ? "deels" : "niet", finding: headingDetail, quote: f.headings.find((h) => h.level === 1)?.text ?? "" });
-    // Titel en beschrijving
-    checks.push({
-      label: "Titel en beschrijving",
-      status: f.title && f.description ? "goed" : "aandacht",
-      detail: `${f.title ? `Title: "${f.title.slice(0, 90)}".` : "Geen title."} ${f.description ? "Meta description aanwezig." : "Geen meta description."}`,
-    });
+    // Titel en beschrijving (also criterion G2 once both are present, so the
+    // advice never asks to rewrite a title the check calls good)
+    const titleDetail = `${f.title ? `Title: "${f.title.slice(0, 90)}".` : "Geen title."} ${f.description ? "Meta description aanwezig." : "Geen meta description."}`;
+    const titleOk = Boolean(f.title && f.description);
+    checks.push({ label: "Titel en beschrijving", status: titleOk ? "goed" : "aandacht", detail: titleDetail });
+    if (titleOk) forced.push({ id: "G2", verdict: "voldoet", finding: titleDetail, quote: f.title ?? "" });
     if (f.images.total) {
       checks.push({
         label: "Afbeeldingen met alt-tekst",

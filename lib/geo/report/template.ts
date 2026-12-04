@@ -129,6 +129,9 @@ export function renderReportHtml(params: {
   .rowtotal { display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding-top:12px; border-top:2px solid var(--ink); font-weight:800; font-size:16px; }
 
   /* Technical check */
+  .notice { border:1px solid #fcd34d; background:#fffbeb; color:#78350f; border-radius:14px; padding:14px 18px; font-size:14px; line-height:1.55; }
+  .notice strong { display:block; margin-bottom:4px; color:#92400e; }
+  .notice p { margin:4px 0 0; }
   .callout { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; border-radius:12px; padding:12px 14px; font-size:13.5px; margin-bottom:14px; }
   .tcheck { display:flex; gap:12px; align-items:flex-start; padding:11px 0; border-bottom:1px solid var(--border); }
   .tcheck:last-child{ border-bottom:0; }
@@ -175,12 +178,22 @@ export function renderReportHtml(params: {
   @media (max-width:620px){ .twocol{grid-template-columns:1fr;} .rowscore{grid-template-columns:1fr 80px 48px;} }
 
   /* Print / save-as-PDF: keep colours, avoid splitting cards, hide the button. */
-  @page { margin: 14mm; }
+  @page {
+    margin: 14mm 14mm 16mm;
+    @bottom-right { content: counter(page) " / " counter(pages); font: 600 9px/1 system-ui, sans-serif; color: #94a3b8; }
+  }
   @media print {
     body { background:#fff; }
     .page { max-width:none; padding:0; }
     .printbtn { display:none !important; }
-    .card, .subcard, .rowscore, .tcheck, .cta, .act { break-inside: avoid; }
+    /* Small blocks stay whole. A card taller than a page may split between its rows,
+       so the next card can follow it instead of leaving most of a page blank. */
+    .subcard, .rowscore, .tcheck, .cta, .act, .ideal, .callout, .notice, .cover { break-inside: avoid; }
+    .card { break-inside: auto; }
+    /* A heading never ends a page on its own. */
+    h2, h3, .section-head, .step-head, .eyebrow, .h, .act-label { break-after: avoid; }
+    .rowtotal { break-before: avoid; }
+    tr { break-inside: avoid; }
     /* Niet elke PDF-weergave bewaart klikbare links. Het adres staat er daarom ook als tekst. */
     .cta-url { display:block; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -211,6 +224,15 @@ export function renderReportHtml(params: {
       </div>
     </div>
   </section>
+
+  ${
+    a.subject_warnings?.length
+      ? `<section class="section"><div class="notice" role="note">
+          <strong>Let op: de pagina past niet bij wat je invulde</strong>
+          ${a.subject_warnings.map((w) => `<p>${esc(w)}</p>`).join("")}
+        </div></section>`
+      : ""
+  }
 
   <!-- KEY INSIGHTS — top of the report -->
   <section class="section">
@@ -518,10 +540,21 @@ function tagLine(tags: string[] | undefined, mark: string): string {
   return `<div class="tags">${mark} ${tags.map(esc).join(" · ")}</div>`;
 }
 
-/** Keep a (possibly long, web-grounded) answer tidy in its card. */
-function clip(s: string, n: number): string {
+/**
+ * Keeps a (possibly long, web-grounded) answer tidy in its card.
+ * Shortens text to at most n characters without cutting a word in half.
+ * Prefers the last sentence end in the last 40% of the limit, else the last
+ * word boundary; only a single word longer than n is cut mid-word.
+ */
+export function clip(s: string, n: number): string {
   const t = String(s ?? "").trim();
-  return t.length > n ? `${t.slice(0, n).trim()}…` : t;
+  if (t.length <= n) return t;
+  const head = t.slice(0, n);
+  const sentenceEnd = Math.max(head.lastIndexOf(". "), head.lastIndexOf("! "), head.lastIndexOf("? "));
+  if (sentenceEnd >= n * 0.6) return `${head.slice(0, sentenceEnd + 1)} …`;
+  const space = /\s/.test(t[n]) ? n : head.lastIndexOf(" ");
+  const cut = space > 0 ? head.slice(0, space) : head;
+  return `${cut.replace(/[\s,;:.!?–—-]+$/u, "")}…`;
 }
 
 /** Colour a category bar by how well it scored (green ≥70%, amber ≥45%, red). */

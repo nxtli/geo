@@ -137,7 +137,7 @@ export const BRANDS: Record<BrandId, Brand> = {
       ctaTitle: "Wil je dit structureel aanpakken?",
       ctaBody: "Plan een demo van het Marketing AI Team. Je ziet hoe het Marketingbrein, Charlie en de andere AI-collega's voor jouw organisatie samenwerken.",
       ctaButton: "Plan een demo →",
-      foot: "Dit rapport is gemaakt door Charlie, CRO-specialist in het Marketing AI Team, op basis van je pagina en aangeleverde gegevens. © NXTLI B.V.",
+      foot: "Dit rapport is gemaakt door Charlie, CRO-specialist in het Marketing AI Team, op basis van je pagina en aangeleverde gegevens.",
     },
     email: {
       subject: "Je GEO-scan van het Marketing AI Team is klaar",

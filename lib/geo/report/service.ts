@@ -61,6 +61,7 @@ export function buildPreview(
     strengths: analysis.strengths.slice(0, 3),
     quick_wins: analysis.quick_wins.slice(0, 3),
     unscored_reason: analysis.unscored_reason,
+    ...(analysis.subject_warnings?.length ? { subject_warnings: analysis.subject_warnings } : {}),
   };
 }
 

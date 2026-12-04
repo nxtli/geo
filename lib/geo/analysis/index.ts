@@ -172,17 +172,11 @@ export function finalizeAnalysis(result: GeoAnalysisResult, input: GeoAnalysisIn
     result.actions = layer.gateActions;
   }
 
-  const nameNote =
-    subject !== input.company_name
-      ? [
-          L(
-            `Je vulde "${input.company_name}" in als bedrijfsnaam. De pagina hoort bij "${subject}". De beoordeling en de steekproef gaan over "${subject}".`,
-            `You entered "${input.company_name}" as the company name. The page belongs to "${subject}". The assessment and the sample are about "${subject}".`,
-          ),
-        ]
-      : [];
+  // Content advice only: a blocker quotes robots.txt or a meta tag, not page text.
+  if (fetched) result.actions = result.actions.map((a) => (a.points > 0 ? keepBeforeOnPage(a, input) : a));
+  result.subject_warnings = subjectWarnings(input, subject, result.offer_mismatch);
+  delete result.offer_mismatch;
   result.scope_notes = [
-    ...nameNote,
     L(
       "De score is een indicatie en een richtlijn, geen garantie. Deze scan beoordeelt of één pagina geschikt is als bron voor AI-zoekmachines. Hij meet niet hoe vaak een AI-tool het merk noemt of aanbeveelt.",
       "The score is an indication and a guideline, not a guarantee. This scan assesses whether one page is fit to be a source for AI search engines. It does not measure how often an AI tool names or recommends the brand.",
@@ -212,6 +206,87 @@ export function finalizeAnalysis(result: GeoAnalysisResult, input: GeoAnalysisIn
       : `Kennisbank ${EVIDENCE.version}, herzien op ${EVIDENCE.reviewed}.${evidenceIsStale() ? " Let op: de kennisbank is toe aan herziening." : ""}`,
   ];
   return result;
+}
+
+/**
+ * Warnings for the top of the report when the page does not match what the
+ * requester entered: the page names another brand, never names the company,
+ * or (judged by the model) offers something else. Runs on every route,
+ * including the MCP scan, because finalizeAnalysis is shared.
+ */
+export function subjectWarnings(input: GeoAnalysisInput, subject: string, offerMismatch?: string): string[] {
+  if (!input.facts) return [];
+  const L = (nl: string, english: string) => (input.language === "en" ? english : nl);
+  const given = (input.company_name || "").trim();
+  const warnings: string[] = [];
+  if (given && subject !== given) {
+    warnings.push(
+      L(
+        `Je vulde "${given}" in als bedrijfsnaam. De pagina hoort bij "${subject}". De beoordeling en de steekproef gaan over "${subject}".`,
+        `You entered "${given}" as the company name. The page belongs to "${subject}". The assessment and the sample are about "${subject}".`,
+      ),
+    );
+  } else if (given && !isHostName(given, input.homepage_url) && !pageNames(given, input)) {
+    warnings.push(
+      L(
+        `De pagina noemt "${given}" nergens. Controleer of je de goede pagina hebt laten scannen.`,
+        `The page never names "${given}". Check that the right page was scanned.`,
+      ),
+    );
+  }
+  const offer = (input.offer_description || "").trim();
+  const mismatch = (offerMismatch || "").trim();
+  if (offer && mismatch) {
+    const shown = offer.length > 120 ? `${offer.slice(0, 120).replace(/\s+\S*$/, "")}…` : offer;
+    warnings.push(
+      L(
+        `Je beschreef het aanbod als "${shown}". ${mismatch} De beoordeling gaat over wat de pagina zelf aanbiedt.`,
+        `You described the offer as "${shown}". ${mismatch} The assessment is about what the page itself offers.`,
+      ),
+    );
+  }
+  return warnings;
+}
+
+const squash = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
+/** The company field was filled with the page's own host (the MCP default when no company is given). */
+function isHostName(given: string, url: string): boolean {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    return squash(given) === squash(host);
+  } catch {
+    return false;
+  }
+}
+
+/** Whether the page's text, title, description or brand name contains the company name. */
+function pageNames(given: string, input: GeoAnalysisInput): boolean {
+  const name = squash(given);
+  if (!name) return true;
+  const f = input.facts;
+  const haystack = squash([f?.siteName, f?.title, f?.description, input.page_content].filter(Boolean).join(" "));
+  return haystack.includes(name);
+}
+
+const words = (s: string) => s.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+
+/**
+ * Clears an action's "before" text when it is not on the page, so the report
+ * says the text is missing instead of quoting something the page never said.
+ * A run of five words (or the whole text, when shorter) found on the page is
+ * enough: the model may shorten or re-punctuate a real quote.
+ */
+export function keepBeforeOnPage<T extends { before: string }>(action: T, input: GeoAnalysisInput): T {
+  const before = words(action.before || "");
+  if (!before.length) return action;
+  const f = input.facts;
+  const page = ` ${words([f?.title, f?.description, input.page_content].filter(Boolean).join(" ")).join(" ")} `;
+  const size = Math.min(5, before.length);
+  for (let i = 0; i + size <= before.length; i++) {
+    if (page.includes(` ${before.slice(i, i + size).join(" ")} `)) return action;
+  }
+  return { ...action, before: "" };
 }
 
 /**

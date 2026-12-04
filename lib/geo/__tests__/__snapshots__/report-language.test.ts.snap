@@ -95,11 +95,8 @@ Geef voor ELK criterium met oordeel "niet" of "deels" een advies dat iemand vand
 - "after": altijd ingevuld. Jouw voorstel in B1-Nederlands, klaar om te plakken. Gebruik alleen feiten die op de pagina of in de aangeleverde kennis staan. Wat ontbreekt schrijf je als [invullen: ...]. Verzin nooit prijzen, cijfers, namen of klantcitaten.
 - "effort": laag (tekstwijziging), midden (nieuwe alinea of sectie), hoog (nieuwe pagina of techniek).
 Wijzig zo weinig mogelijk: een gerichte reparatie werkt beter dan een herschreven pagina.
-- Spreek de technische check niet tegen. Wat daar "goed" is (bijvoorbeeld de title en de description), krijgt geen advies om het te herschrijven of te vervangen.
-- Verwijs alleen naar tekst die op de pagina staat. Noem in "title", "why", "where" en "before" geen zinnen, woorden of koppen die niet in de zichtbare tekst staan. Ontbreekt iets, zeg dan wat er ontbreekt.
 
 Overige velden
-- offer_mismatch: vergelijk het aanbod dat de aanvrager invulde met wat de pagina aanbiedt. Gaat de pagina over iets anders (bijvoorbeeld een winkel waar een tijdschrift is ingevuld), schrijf dan één zin over wat de pagina wel aanbiedt. Klopt het, of is er geen aanbod ingevuld, laat het veld dan leeg.
 - short_summary: drie tot vier zinnen. Begin met de grootste belemmering. Zeg welke klantvraag de pagina het slechtst beantwoordt.
 - what_ai_understands / likely_ai_positioning: wat een AI-tool uit deze pagina kan opmaken over wie, wat en voor wie.
 - ai_answer_comparison: "current" = hoe een AI-tool het aanbod nu zou samenvatten op basis van deze pagina, met 3 tot 4 labels. "improved" = hoe dat klinkt na de adviezen, met alleen feiten van de pagina of [invullen: ...].
@@ -147,7 +144,6 @@ Zo pas je de richtlijn toe in deze analyse:
 Geef uitsluitend het gevraagde JSON terug.",
   "user": "Bedrijf (ingevuld door de aanvrager): Voorbeeld BV
 Pagina: https://www.example.nl/diensten
-Aanbod (ingevuld door de aanvrager, toets offer_mismatch hierop): Websites voor het mkb
 
 --- Kennis over de koper (bron: ingevuld door de bezoeker, niet getoetst) ---
 Publieken:
@@ -178,14 +174,6 @@ Auteur in de code: niet gevonden
 Links naar een auteurs-, team- of Over ons-pagina: /over
 Interne links: 1; vage ankerteksten: klik hier
 JSON-LD-typen: geen (telt niet mee)
-
---- Technische check (door code beoordeeld; geef geen advies dat dit tegenspreekt) ---
-AI-zoekbots (robots.txt): goed
-Indexeerbaar en snippets toegestaan: goed
-Tekst in de HTML (zonder JavaScript): aandacht
-Koppenstructuur: aandacht
-Titel en beschrijving: goed
-Afbeeldingen met alt-tekst: aandacht
 
 --- Zichtbare tekst van de pagina (koppen als #, ingekort) ---
 Onze diensten. Wij maken websites voor het mkb.
@@ -281,9 +269,6 @@ exports[`report language — the default stays the site's Dutch report > should 
   .rowtotal { display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding-top:12px; border-top:2px solid var(--ink); font-weight:800; font-size:16px; }
 
   /* Technical check */
-  .notice { border:1px solid #fcd34d; background:#fffbeb; color:#78350f; border-radius:14px; padding:14px 18px; font-size:14px; line-height:1.55; }
-  .notice strong { display:block; margin-bottom:4px; color:#92400e; }
-  .notice p { margin:4px 0 0; }
   .callout { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; border-radius:12px; padding:12px 14px; font-size:13.5px; margin-bottom:14px; }
   .tcheck { display:flex; gap:12px; align-items:flex-start; padding:11px 0; border-bottom:1px solid var(--border); }
   .tcheck:last-child{ border-bottom:0; }
@@ -330,22 +315,12 @@ exports[`report language — the default stays the site's Dutch report > should 
   @media (max-width:620px){ .twocol{grid-template-columns:1fr;} .rowscore{grid-template-columns:1fr 80px 48px;} }
 
   /* Print / save-as-PDF: keep colours, avoid splitting cards, hide the button. */
-  @page {
-    margin: 14mm 14mm 16mm;
-    @bottom-right { content: counter(page) " / " counter(pages); font: 600 9px/1 system-ui, sans-serif; color: #94a3b8; }
-  }
+  @page { margin: 14mm; }
   @media print {
     body { background:#fff; }
     .page { max-width:none; padding:0; }
     .printbtn { display:none !important; }
-    /* Small blocks stay whole. A card taller than a page may split between its rows,
-       so the next card can follow it instead of leaving most of a page blank. */
-    .subcard, .rowscore, .tcheck, .cta, .act, .ideal, .callout, .notice, .cover { break-inside: avoid; }
-    .card { break-inside: auto; }
-    /* A heading never ends a page on its own. */
-    h2, h3, .section-head, .step-head, .eyebrow, .h, .act-label { break-after: avoid; }
-    .rowtotal { break-before: avoid; }
-    tr { break-inside: avoid; }
+    .card, .subcard, .rowscore, .tcheck, .cta, .act { break-inside: avoid; }
     /* Niet elke PDF-weergave bewaart klikbare links. Het adres staat er daarom ook als tekst. */
     .cta-url { display:block; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -365,22 +340,17 @@ exports[`report language — the default stays the site's Dutch report > should 
     <div class="meta">Voor <strong>Voorbeeld BV</strong> · <a href="https://www.example.nl/diensten" target="_blank" rel="noopener">https://www.example.nl/diensten</a> · 27 november 2026</div>
     <div class="scoreWrap">
       <div>
-        <div class="score" style="color:#d97706">63<span style="font-size:20px;color:var(--subtle)">/100</span></div>
+        <div class="score" style="color:#d97706">62<span style="font-size:20px;color:var(--subtle)">/100</span></div>
         <span class="badge" style="background:#d97706">Gemiddeld</span>
       </div>
       <div class="scoreside">
         <div class="muted" style="font-size:13px;font-weight:700">Paginascore</div>
         <div class="scoreExplain">Hoe geschikt deze pagina is om door AI-tools gelezen, begrepen en aangehaald te worden. De score meet de pagina, niet hoe vaak AI je noemt.</div>
-        <div class="bar"><i style="width:63%"></i></div>
+        <div class="bar"><i style="width:62%"></i></div>
         <div class="bands"><span class="band-seg">0–44 Te verbeteren</span><span class="band-seg" style="background:#d97706;color:#fff">45–69 Gemiddeld</span><span class="band-seg">70–100 Sterk</span></div>
       </div>
     </div>
   </section>
-
-  <section class="section"><div class="notice" role="note">
-          <strong>Let op: de pagina past niet bij wat je invulde</strong>
-          <p>De pagina noemt &quot;Voorbeeld BV&quot; nergens. Controleer of je de goede pagina hebt laten scannen.</p>
-        </div></section>
 
   <!-- KEY INSIGHTS — top of the report -->
   <section class="section">
@@ -427,7 +397,7 @@ exports[`report language — the default stays the site's Dutch report > should 
   <section class="section">
     <div class="card">
       <div class="section-head"><h2>Snelle winst, nu te doen</h2><span class="section-sub">kleine acties, grote impact</span></div>
-      <ul class="ilist"><li><span class="mk mk-num">1</span><span class="t">Advies E2</span></li><li><span class="mk mk-num">2</span><span class="t">Advies G3</span></li><li><span class="mk mk-num">3</span><span class="t">Noem het publiek en de situatie in de eerste alinea, zo concreet als de eigen kennis toelaat.</span></li><li><span class="mk mk-num">4</span><span class="t">Zet het onderwerp en het aanbod in de woorden van de klant in de h1 en de eerste alinea.</span></li><li><span class="mk mk-num">5</span><span class="t">Vervang bijvoeglijke naamwoorden door getallen: duur, aantallen, levertijd, wat inbegrepen is.</span></li></ul>
+      <ul class="ilist"><li><span class="mk mk-num">1</span><span class="t">Advies E2</span></li><li><span class="mk mk-num">2</span><span class="t">Advies G3</span></li><li><span class="mk mk-num">3</span><span class="t">Advies G2</span></li><li><span class="mk mk-num">4</span><span class="t">Noem het publiek en de situatie in de eerste alinea, zo concreet als de eigen kennis toelaat.</span></li><li><span class="mk mk-num">5</span><span class="t">Zet het onderwerp en het aanbod in de woorden van de klant in de h1 en de eerste alinea.</span></li></ul>
     </div>
   </section>
 
@@ -447,7 +417,7 @@ exports[`report language — the default stays the site's Dutch report > should 
                 </div>
                 <p class="act-why">Omdat het ontbreekt.</p>
                 <div class="act-compare">
-                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text">Oude tekst</div></div>
                         <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text act-empty">Schrijf deze tekst zelf. Gebruik de toets bij "Klaar als" hieronder.</div></div>
                       </div>
                 <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Geen verlopen data, prijzen of regelingen.</span></div>
@@ -498,13 +468,30 @@ exports[`report language — the default stays the site's Dutch report > should 
                 </div>
                 <p class="act-why">Omdat het ontbreekt.</p>
                 <div class="act-compare">
-                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text">Oude tekst</div></div>
                         <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text">Nieuwe tekst met <span class="fill">[invullen: prijs]</span>.</div></div>
                       </div>
                 <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Geen link met alleen lees meer, klik hier of meer info.</span></div>
-              </article><div class="step-head step-head-acts"><span class="step-num">Stap 2</span>Zorg dat je pagina als bron wordt gekozen en gebruikt<small>Is je pagina gevonden, dan kiest de AI-tool welke pagina's hij als bron gebruikt. Deze adviezen maken je pagina daar geschikter voor.</small></div><article class="act">
+              </article><article class="act">
                 <header class="act-head">
                   <span class="act-num">5</span>
+                  <h3 class="act-title">Advies G2</h3>
+                </header>
+                <div class="act-chips">
+                  <span class="chip chip-pts">0,5 punten</span>
+                  <span class="chip">Tekstschrijver</span>
+                  <span class="chip">Inspanning: laag</span>
+                  <span class="chip chip-where">Onder de kop</span>
+                </div>
+                <p class="act-why">Omdat het ontbreekt.</p>
+                <div class="act-compare">
+                        <div class="act-box act-now"><div class="act-label">Nu op de pagina</div><div class="act-text act-empty">Dit staat nu niet op de pagina.</div></div>
+                        <div class="act-box act-new"><div class="act-label">Voorstel</div><div class="act-text">Nieuwe tekst met <span class="fill">[invullen: prijs]</span>.</div></div>
+                      </div>
+                <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Title en description noemen het aanbod en voor wie het is.</span></div>
+              </article><div class="step-head step-head-acts"><span class="step-num">Stap 2</span>Zorg dat je pagina als bron wordt gekozen en gebruikt<small>Is je pagina gevonden, dan kiest de AI-tool welke pagina's hij als bron gebruikt. Deze adviezen maken je pagina daar geschikter voor.</small></div><article class="act">
+                <header class="act-head">
+                  <span class="act-num">6</span>
                   <h3 class="act-title">Noem het publiek en de situatie in de eerste alinea, zo concreet als de eigen kennis toelaat.</h3>
                 </header>
                 <div class="act-chips">
@@ -521,7 +508,7 @@ exports[`report language — the default stays the site's Dutch report > should 
                 <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> De eerste alinea noemt het publiek en de situatie waarin het aanbod past.</span></div>
               </article><article class="act">
                 <header class="act-head">
-                  <span class="act-num">6</span>
+                  <span class="act-num">7</span>
                   <h3 class="act-title">Zet het onderwerp en het aanbod in de woorden van de klant in de h1 en de eerste alinea.</h3>
                 </header>
                 <div class="act-chips">
@@ -538,7 +525,7 @@ exports[`report language — the default stays the site's Dutch report > should 
                 <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> De h1 en de eerste 100 woorden noemen het aanbod en het onderwerp van de belangrijkste klantvraag.</span></div>
               </article><article class="act">
                 <header class="act-head">
-                  <span class="act-num">7</span>
+                  <span class="act-num">8</span>
                   <h3 class="act-title">Vervang bijvoeglijke naamwoorden door getallen: duur, aantallen, levertijd, wat inbegrepen is.</h3>
                 </header>
                 <div class="act-chips">
@@ -555,7 +542,7 @@ exports[`report language — the default stays the site's Dutch report > should 
                 <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Duur, omvang en inbegrepen onderdelen staan er als feitelijke zinnen met getallen.</span></div>
               </article><article class="act">
                 <header class="act-head">
-                  <span class="act-num">8</span>
+                  <span class="act-num">9</span>
                   <h3 class="act-title">Werk het proces, de werking of de aanpak uit in stappen.</h3>
                 </header>
                 <div class="act-chips">
@@ -572,7 +559,7 @@ exports[`report language — the default stays the site's Dutch report > should 
                 <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Een lezer zonder voorkennis begrijpt wat er gebeurt na de eerste stap.</span></div>
               </article><article class="act">
                 <header class="act-head">
-                  <span class="act-num">9</span>
+                  <span class="act-num">10</span>
                   <h3 class="act-title">Maak prijzen, namen en cijfers op de hele pagina gelijk.</h3>
                 </header>
                 <div class="act-chips">
@@ -589,7 +576,7 @@ exports[`report language — the default stays the site's Dutch report > should 
                 <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Elk feit komt op de pagina maar in één versie voor.</span></div>
               </article><article class="act">
                 <header class="act-head">
-                  <span class="act-num">10</span>
+                  <span class="act-num">11</span>
                   <h3 class="act-title">Onderbouw superlatieven met een bron of schrap ze. Zet het bewijs direct bij de claim. Schrijf keurmerken, prijzen en certificaten ook als tekst uit, niet alleen als logo.</h3>
                 </header>
                 <div class="act-chips">
@@ -606,7 +593,7 @@ exports[`report language — the default stays the site's Dutch report > should 
                 <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Geen claim als beste of meest gekozen zonder bron. Keurmerken, prijzen en certificaten staan ook als tekst op de pagina.</span></div>
               </article><article class="act">
                 <header class="act-head">
-                  <span class="act-num">11</span>
+                  <span class="act-num">12</span>
                   <h3 class="act-title">Leg uit welke keuze de organisatie anders maakt dan gebruikelijk en waarom. Beschrijf bij een eigen methode de stappen. Een naam voor de methode alleen telt niet.</h3>
                 </header>
                 <div class="act-chips">
@@ -623,7 +610,7 @@ exports[`report language — the default stays the site's Dutch report > should 
                 <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> De pagina benoemt één eigen keuze, methode of standpunt en onderbouwt die met inhoud. Alleen een merknaam voor een werkwijze is niet genoeg.</span></div>
               </article><article class="act">
                 <header class="act-head">
-                  <span class="act-num">12</span>
+                  <span class="act-num">13</span>
                   <h3 class="act-title">Vervang voorbehouden (kan, mogelijk, vaak) door een feit met een getal of een bron.</h3>
                 </header>
                 <div class="act-chips">
@@ -640,7 +627,7 @@ exports[`report language — the default stays the site's Dutch report > should 
                 <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Kernclaims bevatten geen voorbehoud zonder onderbouwing.</span></div>
               </article><article class="act">
                 <header class="act-head">
-                  <span class="act-num">13</span>
+                  <span class="act-num">14</span>
                   <h3 class="act-title">Noem een klant bij naam met het resultaat van het werk. Een quote met naam, functie en organisatie telt ook. Zet er dan een concreet resultaat in.</h3>
                 </header>
                 <div class="act-chips">
@@ -657,7 +644,7 @@ exports[`report language — the default stays the site's Dutch report > should 
                 <div class="act-done"><span class="act-check">✓</span><span><strong>Klaar als:</strong> Minstens één genoemde klant met een concreet resultaat, of één quote met naam, functie en organisatie.</span></div>
               </article><article class="act">
                 <header class="act-head">
-                  <span class="act-num">14</span>
+                  <span class="act-num">15</span>
                   <h3 class="act-title">Beschrijf een case of een inzicht uit klantgesprekken met de aanleiding, wat er gebeurde en de uitkomst. Gebruik details die alleen deze organisatie kent. Zet het resultaat al in de korte samenvatting van de case, niet alleen op de casepagina.</h3>
                 </header>
                 <div class="act-chips">
@@ -681,9 +668,9 @@ exports[`report language — the default stays the site's Dutch report > should 
     <div class="card">
       <div class="section-head"><h2>Hoe de score is opgebouwd</h2><span class="section-sub">per onderdeel, kleur toont de prestatie</span></div>
       <div class="step-head"><span class="step-num">Stap 1</span>Zorg dat een AI-tool je pagina vindt</div><div class="rowscore">
-                  <div class="lbl">Paginabasis<small>1 van 3 beoordeelde criteria voldoen. 1× h1, 2 koppen in totaal. Er is een kopniveau overgeslagen. Vage ankerteksten gevonden: klik hier.</small></div>
-                  <div class="bar"><i style="width:63%;background:var(--warn)"></i></div>
-                  <div class="num">5<span class="muted">/8</span></div>
+                  <div class="lbl">Paginabasis<small>0 van 3 beoordeelde criteria voldoen. 1× h1, 2 koppen in totaal. Er is een kopniveau overgeslagen. Bevinding bij G2.</small></div>
+                  <div class="bar"><i style="width:50%;background:var(--warn)"></i></div>
+                  <div class="num">4<span class="muted">/8</span></div>
                 </div><div class="rowscore">
                   <div class="lbl">Actualiteit<small>1 van 2 beoordeelde criteria voldoen. Bevinding bij E2.</small></div>
                   <div class="bar"><i style="width:80%;background:var(--good)"></i></div>
@@ -708,7 +695,7 @@ exports[`report language — the default stays the site's Dutch report > should 
                   <div class="lbl">Bewijs en bronnen<small>1 van 3 beoordeelde criteria voldoen. Bevinding bij D2. Bevinding bij D3.</small></div>
                   <div class="bar"><i style="width:60%;background:var(--warn)"></i></div>
                   <div class="num">6<span class="muted">/10</span></div>
-                </div><div class="rowtotal"><span>Totaalscore</span><span style="color:#d97706">63/100</span></div>
+                </div><div class="rowtotal"><span>Totaalscore</span><span style="color:#d97706">62/100</span></div>
     </div>
   </section>
 
@@ -830,6 +817,10 @@ exports[`report language — the default stays the site's Dutch report > should 
                 </li><li>
                   <span class="mk mk-num">14</span>
                   <span class="t"><strong>Advies G3</strong>
+                    <small>Omdat het ontbreekt. · <em>inspanning: laag</em></small></span>
+                </li><li>
+                  <span class="mk mk-num">15</span>
+                  <span class="t"><strong>Advies G2</strong>
                     <small>Omdat het ontbreekt. · <em>inspanning: laag</em></small></span>
                 </li>
           </ul>

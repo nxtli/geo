@@ -163,8 +163,6 @@ export const geoAnalysisResultSchema = z.object({
   hygiene: z.array(z.object({ label: z.string(), status: z.enum(["goed", "aandacht", "blokker", "onbekend"]).catch("onbekend"), detail: z.string().default("") })).default([]),
   scope_notes: z.array(z.string()).default([]),
   subject_name: z.string().optional(),
-  subject_warnings: z.array(z.string()).optional(),
-  offer_mismatch: z.string().catch("").default(""),
   visibility_score: z.coerce
     .number()
     .catch(0)
@@ -277,7 +275,6 @@ export const geoAnalysisJsonSchema = {
       },
     },
     short_summary: { type: "string" },
-    offer_mismatch: { type: "string" },
     what_ai_understands: { type: "string" },
     likely_ai_positioning: { type: "string" },
     ai_answer_comparison: {
@@ -324,7 +321,6 @@ export const geoAnalysisJsonSchema = {
     "criteria",
     "actions",
     "short_summary",
-    "offer_mismatch",
     "what_ai_understands",
     "likely_ai_positioning",
     "ai_answer_comparison",

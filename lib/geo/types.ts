@@ -241,6 +241,14 @@ export interface GeoAnalysisResult {
   scope_notes: string[];
   /** Het merk waar de beoordeling over gaat (van de pagina, anders ingevuld). */
   subject_name?: string;
+  /**
+   * Plain warnings shown at the top of the report when the scanned page does
+   * not match what the requester entered (another brand name, the company not
+   * named, or a different offer). Empty when the page matches.
+   */
+  subject_warnings?: string[];
+  /** The model's one-sentence note when the page offers something else than the entered offer; empty when it matches. */
+  offer_mismatch?: string;
   short_summary: string;
   what_ai_understands: string;
   likely_ai_positioning: string;
@@ -298,6 +306,8 @@ export interface GeoScanResponse {
     quick_wins: string[];
     /** Gezet als er geen score is; de chat toont dan de reden. */
     unscored_reason?: string | null;
+    /** The report's top warnings when the page does not match the entered company or offer. */
+    subject_warnings?: string[];
   };
   report_url?: string | null;
   /**

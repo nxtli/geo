@@ -87,9 +87,6 @@ exports[`scanPage — the site scan's own report > should keep the site's report
   .rowtotal { display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding-top:12px; border-top:2px solid var(--ink); font-weight:800; font-size:16px; }
 
   /* Technical check */
-  .notice { border:1px solid #fcd34d; background:#fffbeb; color:#78350f; border-radius:14px; padding:14px 18px; font-size:14px; line-height:1.55; }
-  .notice strong { display:block; margin-bottom:4px; color:#92400e; }
-  .notice p { margin:4px 0 0; }
   .callout { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; border-radius:12px; padding:12px 14px; font-size:13.5px; margin-bottom:14px; }
   .tcheck { display:flex; gap:12px; align-items:flex-start; padding:11px 0; border-bottom:1px solid var(--border); }
   .tcheck:last-child{ border-bottom:0; }
@@ -136,22 +133,12 @@ exports[`scanPage — the site scan's own report > should keep the site's report
   @media (max-width:620px){ .twocol{grid-template-columns:1fr;} .rowscore{grid-template-columns:1fr 80px 48px;} }
 
   /* Print / save-as-PDF: keep colours, avoid splitting cards, hide the button. */
-  @page {
-    margin: 14mm 14mm 16mm;
-    @bottom-right { content: counter(page) " / " counter(pages); font: 600 9px/1 system-ui, sans-serif; color: #94a3b8; }
-  }
+  @page { margin: 14mm; }
   @media print {
     body { background:#fff; }
     .page { max-width:none; padding:0; }
     .printbtn { display:none !important; }
-    /* Small blocks stay whole. A card taller than a page may split between its rows,
-       so the next card can follow it instead of leaving most of a page blank. */
-    .subcard, .rowscore, .tcheck, .cta, .act, .ideal, .callout, .notice, .cover { break-inside: avoid; }
-    .card { break-inside: auto; }
-    /* A heading never ends a page on its own. */
-    h2, h3, .section-head, .step-head, .eyebrow, .h, .act-label { break-after: avoid; }
-    .rowtotal { break-before: avoid; }
-    tr { break-inside: avoid; }
+    .card, .subcard, .rowscore, .tcheck, .cta, .act { break-inside: avoid; }
     /* Niet elke PDF-weergave bewaart klikbare links. Het adres staat er daarom ook als tekst. */
     .cta-url { display:block; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -182,8 +169,6 @@ exports[`scanPage — the site scan's own report > should keep the site's report
       </div>
     </div>
   </section>
-
-  
 
   <!-- KEY INSIGHTS — top of the report -->
   <section class="section">

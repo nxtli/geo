@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { finalizeAnalysis, subjectWarnings } from "../analysis";
+import { finalizeAnalysis } from "../analysis";
 import { analysisInputFor } from "../analysis-input";
 import { GEO_SYSTEM_PROMPT, buildAnalysisPrompt, geoSystemPrompt } from "../analysis/prompt";
 import { BRANDS } from "../brand";
@@ -170,8 +170,7 @@ describe("report language — English", () => {
 
   it("should mark English fill-in placeholders like Dutch ones", () => {
     const result = modelResult();
-    // Every action, so the test does not depend on which advice the fact layer keeps.
-    for (const action of result.actions) action.after = "Text with [fill in: price].";
+    result.actions[0].after = "Text with [fill in: price].";
     const analysis = finalizeAnalysis(result, analysisInputFor(LEAD, page(), "en"));
     expect(buildReportHtml({ lead: LEAD, analysis, brand: BRAND, now: NOW })).toContain('<span class="fill">[fill in: price]</span>');
   });
@@ -234,17 +233,5 @@ describe("report language — input", () => {
       consent: true,
     });
     expect(parsed.success && parsed.data.language).toBe(undefined);
-  });
-});
-
-describe("report language — page-match warnings", () => {
-  it("should write the warnings in English for an English report", () => {
-    const warnings = subjectWarnings(analysisInputFor(LEAD, page(), "en"), "Ander Merk", "The page sells shoes.");
-    expect(warnings.map((w) => w.split(" ").slice(0, 3).join(" "))).toEqual(["You entered \"Voorbeeld", "You described the"]);
-  });
-
-  it("should keep the Dutch warnings without a language", () => {
-    const warnings = subjectWarnings(analysisInputFor(LEAD, page()), "Ander Merk", "De pagina verkoopt schoenen.");
-    expect(warnings.map((w) => w.split(" ").slice(0, 3).join(" "))).toEqual(["Je vulde \"Voorbeeld", "Je beschreef het"]);
   });
 });

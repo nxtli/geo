@@ -153,8 +153,7 @@ describe("zonder taalmodel en met een afwijkende merknaam", () => {
     const r = parseAnalysisResult({ short_summary: "x", criteria: verdicts("voldoet") });
     finalizeAnalysis(r, input);
     expect(r.subject_name).toBe("Marketing AI Team");
-    expect(r.subject_warnings?.[0]).toContain("NXTLI");
-    expect(r.scope_notes.join(" ")).not.toContain("NXTLI");
+    expect(r.scope_notes[0]).toContain("NXTLI");
   });
 });
 
